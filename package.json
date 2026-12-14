@@ -1,0 +1,17 @@
+{
+  "name": "cake-randomizer",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node_modules/.bin/vite",
+    "build": "node_modules/.bin/tsc && vite build",
+    "package": "npm run build && node -e \"require('node:fs').copyFileSync('dist/index.html', 'randomizer.html')\"",
+    "preview": "node_modules/.bin/vite preview"
+  },
+  "devDependencies": {
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
