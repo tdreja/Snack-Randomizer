@@ -3,7 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>cake-randomizer</title>
+    <title>Cake Randomizer</title>
+    <script type="module" crossorigin>(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))n(e);new MutationObserver(e=>{for(let t of e)if(t.type===`childList`)for(let e of t.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&n(e)}).observe(document,{childList:!0,subtree:!0});function t(e){let t={};return e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t}function n(e){if(e.ep)return;e.ep=!0;let n=t(e);fetch(e.href,n)}})();var e=new Map,t=new Set,n=document.querySelector(`#draw`),r=document.querySelector(`#reset`),i=document.querySelector(`#status`),a=document.querySelector(`#to-pick`),o=document.querySelector(`#picked`),s=document.querySelector(`#to-pick-empty`),c=document.querySelector(`#picked-empty`),l=document.querySelector(`#names`),u=document.querySelector(`#add-names`),d=document.querySelector(`#new-names`);function f(){if(typeof crypto.randomUUID==`function`)return crypto.randomUUID();let e=crypto.getRandomValues(new Uint8Array(16));e[6]=e[6]&15|64,e[8]=e[8]&63|128;let t=Array.from(e,e=>e.toString(16).padStart(2,`0`)).join(``);return`${t.slice(0,8)}-${t.slice(8,12)}-${t.slice(12,16)}-${t.slice(16,20)}-${t.slice(20)}`}function p(){return Array.from(e.values()).filter(e=>e.name.trim()&&!t.has(e.id))}function m(e){let t=document.createElement(`li`);return t.innerText=e.name.trim()||`(Blank name)`,t}function h(l){let u=p();a.replaceChildren(...u.map(m)),o.replaceChildren(...Array.from(t,t=>m(e.get(t)))),s.hidden=u.length>0,c.hidden=t.size>0,n.disabled=u.length===0,r.disabled=t.size===0;let d=u.length>0?`${u.length} ${u.length===1?`name`:`names`} left to pick.`:t.size>0?`No names left to pick. Add names or reset the picker.`:`Add at least one name to start.`,f=l?`${l} ${d}`:d;i.innerText!==f&&(i.innerText=f)}function g(n){let r={id:f(),name:n};e.set(r.id,r);let i=document.createElement(`li`);i.className=`input-row`;let a=document.createElement(`input`);a.type=`text`,a.value=n,a.setAttribute(`aria-label`,`Edit name`);let o=document.createElement(`button`);o.type=`button`,o.className=`secondary`,o.textContent=`Remove`,o.setAttribute(`aria-label`,`Remove ${n}`),a.addEventListener(`input`,()=>{r.name=a.value,o.setAttribute(`aria-label`,`Remove ${r.name.trim()||`blank name`}`),h()}),o.addEventListener(`click`,()=>{let n=i.nextElementSibling??i.previousElementSibling;e.delete(r.id),t.delete(r.id),i.remove(),h(`Removed ${r.name.trim()||`blank name`}.`),(n?.querySelector(`input`)??d).focus()}),i.append(a,o),l.append(i)}u.addEventListener(`submit`,e=>{e.preventDefault();let t=d.value.split(`,`).map(e=>e.trim()).filter(Boolean);t.length===0?h(`Enter a name before adding.`):(t.forEach(g),d.value=``,h(`Added ${t.length} ${t.length===1?`name`:`names`}.`)),d.focus()}),n.addEventListener(`click`,()=>{let e=p();if(e.length===0)return;let i=e[Math.floor(Math.random()*e.length)];t.add(i.id),h(`Picked ${i.name.trim()}.`),n.disabled&&r.focus()}),r.addEventListener(`click`,()=>{t.clear(),h(`Picker reset.`),n.disabled?d.focus():n.focus()});</script>
+    <style rel="stylesheet" crossorigin>:root{color:#2f1e28;background:#fff7f2;font-family:system-ui,sans-serif;line-height:1.5}body{margin:0}main{max-width:46rem;margin:0 auto;padding:clamp(1rem,5vw,3rem)}h1,h2,h3,p{margin:0}h1{margin-bottom:1rem}h2{margin-bottom:.75rem}section{background:#fff;border:1px solid #e8d5dc;border-radius:1rem;margin-bottom:1rem;padding:clamp(1rem,4vw,1.5rem)}.round-lists{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;display:grid}.round-lists>div{overflow-wrap:anywhere;background:#fbf0f4;border-radius:.5rem;padding:.75rem 1rem}.round-lists ul,.round-lists ol{margin:0;padding-inline-start:1.5rem}.round-lists h3{margin-bottom:.25rem}.actions,.input-row{gap:.5rem;display:flex}.actions{flex-wrap:wrap}#status{margin:.75rem 0}.empty{color:#67535e}.name-editor{gap:.5rem;margin:0 0 1rem;padding:0;list-style:none;display:grid}.name-editor:empty{margin:0}label{font-weight:600}form .input-row{margin-top:.5rem}input,button{font:inherit;border:1px solid #987685;border-radius:.5rem;padding:.5rem .75rem}input{min-width:0;color:inherit;background:#fff;flex:1}button{color:#fff;cursor:pointer;background:#822950;border-color:#822950;font-weight:600}button.secondary{color:#6d2546;background:#fff}button:disabled{opacity:.55;cursor:default}:focus-visible{outline-offset:2px;outline:2px solid #822950}
+/*$vite$:1*/</style>
   </head>
-  <body></body>
+  <body>
+    <main>
+      <h1>Cake Randomizer</h1>
+
+      <section aria-labelledby="randomizer-heading">
+        <h2 id="randomizer-heading">Randomizer</h2>
+        <div class="actions">
+          <button type="button" id="draw" disabled>Draw a name</button>
+          <button type="button" id="reset" class="secondary" disabled>Reset picker</button>
+        </div>
+        <p id="status" role="status">Add at least one name to start.</p>
+        <div class="round-lists">
+          <div>
+            <h3>To pick</h3>
+            <p id="to-pick-empty" class="empty">No names to pick.</p>
+            <ul id="to-pick"></ul>
+          </div>
+          <div>
+            <h3>Picked</h3>
+            <p id="picked-empty" class="empty">No names picked yet.</p>
+            <ol id="picked"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="names-heading">
+        <h2 id="names-heading">Names</h2>
+        <ul id="names" class="name-editor" aria-label="Editable names"></ul>
+        <form id="add-names">
+          <label for="new-names">Add names</label>
+          <p id="add-help" class="empty">Separate multiple names with commas.</p>
+          <div class="input-row">
+            <input id="new-names" type="text" placeholder="Alice, Bob, Charlie" aria-describedby="add-help" required />
+            <button type="submit">Add</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
 </html>

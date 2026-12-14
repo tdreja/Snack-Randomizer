@@ -3,7 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>cake-randomizer</title>
+    <title>Cake Randomizer</title>
   </head>
-  <body></body>
+  <body>
+    <main>
+      <h1>Cake Randomizer</h1>
+
+      <section aria-labelledby="randomizer-heading">
+        <h2 id="randomizer-heading">Randomizer</h2>
+        <div class="actions">
+          <button type="button" id="draw" disabled>Draw a name</button>
+          <button type="button" id="reset" class="secondary" disabled>Reset picker</button>
+        </div>
+        <p id="status" role="status">Add at least one name to start.</p>
+        <div class="round-lists">
+          <div>
+            <h3>To pick</h3>
+            <p id="to-pick-empty" class="empty">No names to pick.</p>
+            <ul id="to-pick"></ul>
+          </div>
+          <div>
+            <h3>Picked</h3>
+            <p id="picked-empty" class="empty">No names picked yet.</p>
+            <ol id="picked"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="names-heading">
+        <h2 id="names-heading">Names</h2>
+        <ul id="names" class="name-editor" aria-label="Editable names"></ul>
+        <form id="add-names">
+          <label for="new-names">Add names</label>
+          <p id="add-help" class="empty">Separate multiple names with commas.</p>
+          <div class="input-row">
+            <input id="new-names" type="text" placeholder="Alice, Bob, Charlie" aria-describedby="add-help" required />
+            <button type="submit">Add</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
