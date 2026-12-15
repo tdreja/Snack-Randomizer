@@ -5,7 +5,7 @@ export interface I18N {
   switchToThisLanguage: string
   title: string
   randomizerHeading: string
-  cakeLabel: string
+  snackLabel: string
   drawButton: string
   clearLastPickButton: string
   resetButton: string
@@ -36,9 +36,9 @@ export interface I18N {
 export const English: I18N = {
   switchLanguageLabel: 'Switch language to English',
   switchToThisLanguage: 'to English',
-  title: 'Cake Randomizer',
+  title: 'Snack Randomizer',
   randomizerHeading: 'Random picker',
-  cakeLabel: 'Cake type',
+  snackLabel: 'Snack type',
   drawButton: 'Randomize',
   clearLastPickButton: 'Complete',
   resetButton: 'Reset round',
@@ -69,9 +69,9 @@ export const English: I18N = {
 export const German: I18N = {
   switchLanguageLabel: 'Sprache auf Deutsch umstellen',
   switchToThisLanguage: 'auf Deutsch',
-  title: 'Cake Randomizer',
+  title: 'Snack Randomizer',
   randomizerHeading: 'Zufallsgenerator',
-  cakeLabel: 'Kuchenart',
+  snackLabel: 'Snack Art',
   drawButton: 'Nächster',
   clearLastPickButton: 'Fertig',
   resetButton: 'Zurücksetzen',

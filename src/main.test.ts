@@ -40,7 +40,7 @@ afterEach(() => {
   document.body.replaceChildren()
 })
 
-describe('Cake Randomizer', () => {
+describe('Snack Randomizer', () => {
   it('switches languages without losing the current pick or draft and remembers the choice', async () => {
     vi.spyOn(Math, 'random').mockReturnValue(0)
     addNames('Alice')
@@ -50,13 +50,15 @@ describe('Cake Randomizer', () => {
 
     const switchLanguage = element<HTMLButtonElement>('#language-btn')
     const germanFlag = switchLanguage.querySelector('img')!.src
+    expect(element('label[for="cake-select"]').textContent).toBe('Snack type')
     expect(switchLanguage.lang).toBe('de')
     expect(switchLanguage.querySelector('span')?.textContent).toBe('auf Deutsch')
     expect(switchLanguage.getAttribute('aria-label')).toBe('Sprache auf Deutsch umstellen')
     switchLanguage.click()
 
     expect(document.documentElement.lang).toBe('de')
-    expect(document.title).toBe('Cake Randomizer')
+    expect(document.title).toBe('Snack Randomizer')
+    expect(element('label[for="cake-select"]').textContent).toBe('Snack Art')
     expect(element('#randomizer-heading').textContent).toBe('Zufallsgenerator')
     expect(element('#draw').textContent).toBe('Fertig')
     expect(element('#status').innerText).toBe('Alice')
