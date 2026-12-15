@@ -4,6 +4,8 @@ import page from '../index.html?raw'
 import baumkuchenFront from './cakes/baumkuchen/front.svg?inline'
 import baumkuchenSide from './cakes/baumkuchen/side.svg?inline'
 import baumkuchenTop from './cakes/baumkuchen/top.svg?inline'
+import strawberryRollFront from './cakes/strawberry-roll/front.svg?inline'
+import strawberryRollSide from './cakes/strawberry-roll/side.svg?inline'
 
 function element<T extends HTMLElement>(selector: string): T {
   return document.querySelector<T>(selector)!
@@ -150,6 +152,34 @@ describe('Snack Randomizer', () => {
 
     expect(sliceFaceCounts()).toEqual([2, 2])
     expect(document.querySelectorAll('#cake .cake-slice-hovering image')).toHaveLength(2)
+  })
+
+  it('localizes Strawberry roll and shows the swirl on exposed and lifted slices', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.99)
+    addNames('Alice, Bob')
+
+    const chooser = element<HTMLSelectElement>('#cake-select')
+    chooser.value = 'strawberry-roll'
+    chooser.dispatchEvent(new Event('change'))
+
+    expect(chooser.selectedOptions[0].textContent).toBe('Strawberry roll')
+    expect(document.body.dataset.cake).toBe('strawberry-roll')
+    expect(sliceFaceCounts()).toEqual([1, 2])
+    expect(document.querySelector('#cake [data-entry-id]:last-child image:last-child')?.getAttribute('href'))
+      .toBe(strawberryRollFront)
+
+    element<HTMLButtonElement>('#draw').click()
+    expect(Array.from(document.querySelectorAll('#cake .cake-slice-hovering image'), (image) => image.getAttribute('href')))
+      .toEqual([strawberryRollSide, strawberryRollFront])
+
+    element<HTMLButtonElement>('#language-btn').click()
+    expect(chooser.selectedOptions[0].textContent).toBe('Erdbeerrolle')
+    expect(chooser.value).toBe('strawberry-roll')
+    expect(listedNames('#picked')).toEqual(['Bob'])
+
+    await loadApp()
+    expect(element<HTMLSelectElement>('#cake-select').selectedOptions[0].textContent).toBe('Erdbeerrolle')
+    expect(document.body.dataset.cake).toBe('strawberry-roll')
   })
 
   it('restores the saved cake on reload and falls back when it is unknown', async () => {

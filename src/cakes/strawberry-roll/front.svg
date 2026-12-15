@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 119.25">
+  <defs>
+    <!-- The outer profile also defines the ends of the shell. -->
+    <path id="cut" d="M12 111C3 111 0 101 0 88C0 65 9 44 21 32C27 26 33 24 39 24C51 24 60 33 60 51C60 64 58 73 51 79L17 109Q14 111 12 111Z" />
+    <clipPath id="slice"><use href="#cut" /></clipPath>
+    <linearGradient id="crust" x2="0%" y2="100%">
+      <stop stop-color="#fffaed" />
+      <stop offset=".35" stop-color="#eed799" />
+      <stop offset="1" stop-color="#b87d3d" />
+    </linearGradient>
+    <linearGradient id="sponge" x1="20%" x2="70%" y2="100%">
+      <stop stop-color="#fff1b7" />
+      <stop offset=".6" stop-color="#f3d28a" />
+      <stop offset="1" stop-color="#dfaa5b" />
+    </linearGradient>
+    <linearGradient id="cream" x2="80%" y2="100%">
+      <stop stop-color="#fad0d7" />
+      <stop offset=".55" stop-color="#f1a9ba" />
+      <stop offset="1" stop-color="#d77b98" />
+    </linearGradient>
+    <pattern id="crumb" width="13" height="17" patternUnits="userSpaceOnUse">
+      <path d="M1 4h1m5 5h1m3-7h1M3 14h1m6 1h1" stroke="#9b5b36" stroke-linecap="round" opacity=".23" />
+      <path d="M4 3l1-1m4 5 1-1M1 10l1-1m4 4 1-1m4 5 1-1" stroke="#fff8dd" stroke-linecap="round" opacity=".73" />
+    </pattern>
+    <path id="swirl" d="M16 103C7 98 7 80 13 64C20 45 34 32 44 37C54 41 54 56 48 69C42 82 30 88 23 84C16 80 22 65 30 59C36 53 43 54 42 61C41 67 34 73 30 71" />
+  </defs>
+  <use href="#cut" fill="url(#crust)" />
+  <g clip-path="url(#slice)">
+    <path d="M12 108C5 108 2 100 2 88C2 66 11 46 23 35C29 29 34 27 39 27C50 27 58 35 58 51C58 64 55 73 49 78L15 107Q13 108 12 108Z" fill="url(#sponge)" />
+    <g fill="none" stroke-linecap="round">
+      <use href="#swirl" stroke="#bd727f" stroke-width="8" opacity=".55" />
+      <use href="#swirl" stroke="url(#cream)" stroke-width="6.5" />
+    </g>
+    <g fill="#c63d55">
+      <path d="M9 85l4-3 2 2-1 5-4 1Z" />
+      <path d="M31 39l4-4 4 1-1 4-5 2Z" />
+      <path d="M48 54l5-3 1 4-2 4-4 1Z" />
+      <path d="M25 81l4-2 2 3-3 4-3-1Z" />
+      <path d="M34 66l4-3 2 2-2 3-4 1Z" />
+    </g>
+    <path d="M10 85l3-1m20-46 3-2m13 19 3-2M26 82l2-1m8-15 2-1" stroke="#ff9a97" stroke-linecap="round" />
+    <use href="#cut" fill="url(#crumb)" />
+  </g>
+</svg>

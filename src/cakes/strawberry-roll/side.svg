@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 119.25">
+  <defs>
+    <linearGradient id="sugar" x2="0%" y2="100%">
+      <stop stop-color="#fffdf8" />
+      <stop offset=".27" stop-color="#faf2e7" />
+      <stop offset=".51" stop-color="#ead9c5" />
+      <stop offset=".68" stop-color="#e1c4a0" />
+      <stop offset=".85" stop-color="#d4a36a" />
+      <stop offset="1" stop-color="#b47743" />
+    </linearGradient>
+    <pattern id="dusting" width="32" height="23" patternUnits="userSpaceOnUse">
+      <path d="M3 4h1m5-2h1m8 2h2m7-2h1M1 11h1m8-2h2m7 4h1m7-4h2M4 18h2m5 3h1m3-5h1m7 4h2m4-5h1" stroke="#fffdf8" stroke-linecap="round" opacity=".83" />
+      <path d="M6 8h1m13 1h1m4 6h1M1 15h1m5 7h1m9-3h1m10 3h1" stroke="#af825d" stroke-linecap="round" opacity=".26" />
+    </pattern>
+    <!-- Extend the top and bottom of the cut profile by one slice (64 units). -->
+    <path id="roll" d="M12 111C3 111 0 101 0 88C0 65 9 44 21 32C27 26 33 24 39 24H103C115 24 124 33 124 51C124 64 122 73 115 79L81 109Q78 111 76 111Z" />
+  </defs>
+  <use href="#roll" fill="url(#sugar)" />
+  <use href="#roll" fill="url(#dusting)" />
+</svg>

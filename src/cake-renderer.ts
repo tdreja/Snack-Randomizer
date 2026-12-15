@@ -3,8 +3,9 @@ import { donauwelle } from './cakes/donauwelle'
 import { baumkuchen } from './cakes/baumkuchen'
 import { tiramisu } from './cakes/tiramisu'
 import { christstollen } from './cakes/christstollen'
+import { strawberryRoll } from './cakes/strawberry-roll'
 
-const cakes = [donauwelle, baumkuchen, tiramisu, christstollen]
+const cakes = [donauwelle, baumkuchen, tiramisu, christstollen, strawberryRoll]
 const cakeStorageKey = 'snack-randomizer:cake'
 
 function loadCakeId(): string {
@@ -23,7 +24,11 @@ export function setupCakeRenderer(model: RandomizerModel): (eligible: readonly {
   for (const cake of cakes) {
     const option = document.createElement('option')
     option.value = cake.id
-    option.textContent = cake.label
+    if ('labelKey' in cake) {
+      option.dataset.i18n = cake.labelKey
+    } else {
+      option.textContent = cake.label
+    }
     chooser.append(option)
   }
   chooser.value = loadCakeId()

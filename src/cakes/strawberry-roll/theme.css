@@ -1,0 +1,13 @@
+body[data-cake="strawberry-roll"] {
+  --page-background: linear-gradient(to bottom, #f8ebd0, #f8e2dc 50%, #f4a8c4);
+  --page-corner-art: url('./background.svg');
+  --page-corner-size: clamp(4rem, 14vw, 11rem);
+  --page-title: #392c35;
+  --text: #392c35;
+  --muted-text: #63535e;
+  --surface: #fff7fa;
+  --list-background: #f1dde6;
+  --panel-border: #d3b6c4;
+  --control-border: #946c7f;
+  --accent: #982f56;
+}
