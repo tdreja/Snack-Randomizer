@@ -1,0 +1,15 @@
+body[data-cake="baumkuchen"] {
+  --page-background: linear-gradient(to bottom, #284b35, #658252 47%, #d9b88c);
+  --page-corner-art: url('./background.svg');
+  --page-corner-size: clamp(3.5rem, 14vw, 11rem);
+  --page-title: #fff8e9;
+  --text: #302619;
+  --muted-text: #655440;
+  --surface: #fff2db;
+  --list-background: #3d5736;
+  --list-text: #fff8e9;
+  --list-muted-text: #ebdfc3;
+  --panel-border: #e2c89f;
+  --control-border: #947959;
+  --accent: #3d5736;
+}

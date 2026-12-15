@@ -1,7 +1,8 @@
 import type { RandomizerModel } from './model'
 import { donauwelle } from './cakes/donauwelle'
+import { baumkuchen } from './cakes/baumkuchen'
 
-const cakes = [donauwelle]
+const cakes = [donauwelle, baumkuchen]
 
 export function setupCakeRenderer(model: RandomizerModel): (eligible: readonly { id: string }[]) => void {
   const chooser = document.querySelector<HTMLSelectElement>('#cake-select')!

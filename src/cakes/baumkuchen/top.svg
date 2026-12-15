@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="glaze" x2="75%" y2="100%">
+      <stop stop-color="#744333" />
+      <stop offset=".42" stop-color="#5e3328" />
+      <stop offset="1" stop-color="#402119" />
+    </linearGradient>
+    <g id="almond">
+      <path d="M-5 0c0-2 2-3 5-3 3 0 6 1 6 3 0 2-3 3-6 3-3 0-5-1-5-3z" stroke="#b47a46" stroke-width=".65" />
+      <path d="M-3-.8q3-1.6 6.5 0" fill="none" stroke="#fff1cd" stroke-linecap="round" opacity=".8" />
+    </g>
+  </defs>
+  <path fill="url(#glaze)" d="M0 0h64v64H0z" />
+  <path fill="none" stroke="#ba8263" stroke-linecap="round" opacity=".36" d="M1 4c15-4 23 5 38 1s20-4 24-2M3 25c15-4 23 5 38 1 8-2 15-3 20-2M1 47c15-4 23 5 38 1 10-3 17-5 24-4" />
+  <g fill="#f0d398">
+    <use href="#almond" transform="translate(9 9) rotate(25)" />
+    <use href="#almond" transform="translate(36 8) rotate(-22)" />
+    <use href="#almond" transform="translate(56 18) rotate(41)" />
+    <use href="#almond" transform="translate(15 31) rotate(-35)" />
+    <use href="#almond" transform="translate(39 34) rotate(54)" />
+    <use href="#almond" transform="translate(28 50) rotate(-19)" />
+    <use href="#almond" transform="translate(56 54) rotate(30)" />
+  </g>
+  <g fill="#d5a666">
+    <use href="#almond" transform="translate(23 15) rotate(52) scale(.8)" />
+    <use href="#almond" transform="translate(47 22) rotate(-18) scale(.72)" />
+    <use href="#almond" transform="translate(28 32) rotate(21) scale(.81)" />
+    <use href="#almond" transform="translate(54 39) rotate(-27) scale(.9)" />
+    <use href="#almond" transform="translate(10 47) rotate(67) scale(.8)" />
+    <use href="#almond" transform="translate(18 58) rotate(21) scale(.7)" />
+    <use href="#almond" transform="translate(40 56) rotate(48) scale(.85)" />
+  </g>
+  <path fill="none" stroke="#b17b5d" opacity=".55" d="M0 .5h64M0 .5v63h64" />
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 44">
+  <defs>
+    <linearGradient id="glaze" x2="0%" y2="100%">
+      <stop stop-color="#6a3d2c" />
+      <stop offset=".34" stop-color="#45251d" />
+      <stop offset="1" stop-color="#341a16" />
+    </linearGradient>
+    <linearGradient id="sponge" x2="0%" y2="100%">
+      <stop stop-color="#f1cd8a" />
+      <stop offset="1" stop-color="#d7a363" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#sponge)" d="M0 33h64v11H0z" />
+  <g fill="none" stroke="#a46436" stroke-linecap="round">
+    <path opacity=".88" d="M0 37.5c8-1 15 1 24 0s16 1 24 0 11-1 16 0M0 40.5c10 1 17-1 26 0s13 1 22 0 10-1 16 0" />
+    <path opacity=".47" stroke-width=".8" d="M7 39h.5m31 0h.5m13 3h.4" />
+  </g>
+  <path fill="url(#glaze)" d="M0 0h64v35c-6 1-10-2-17-1-8 2-14 3-23 1S8 36 0 35z" />
+  <path fill="none" stroke="#b58162" opacity=".63" d="M0 1c8 2 17-.5 24 0s14 2 23 1 11-2 17-1" />
+  <path fill="#864b2c" d="M0 42c8 0 16 1 24 0s17 1 26 0 11 0 14 0v2H0z" />
+</svg>

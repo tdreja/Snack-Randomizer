@@ -1,6 +1,9 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import page from '../index.html?raw'
+import baumkuchenFront from './cakes/baumkuchen/front.svg?inline'
+import baumkuchenSide from './cakes/baumkuchen/side.svg?inline'
+import baumkuchenTop from './cakes/baumkuchen/top.svg?inline'
 
 function element<T extends HTMLElement>(selector: string): T {
   return document.querySelector<T>(selector)!
@@ -94,6 +97,31 @@ describe('Cake Randomizer', () => {
     expect(listedNames('#to-pick')).toEqual([])
     expect(element('#status').innerText).toBe('Enter a name before adding. Add at least one name to start.')
     expect(document.activeElement).toBe(element('#new-names'))
+  })
+
+  it('switches to Baumkuchen artwork without losing the current round', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.99)
+    addNames('Alice, Bob')
+    element<HTMLButtonElement>('#draw').click()
+
+    const chooser = element<HTMLSelectElement>('#cake-select')
+    chooser.value = 'baumkuchen'
+    chooser.dispatchEvent(new Event('change'))
+
+    expect(chooser.selectedOptions[0].textContent).toBe('Baumkuchen')
+    expect(document.body.dataset.cake).toBe('baumkuchen')
+    expect(listedNames('#to-pick')).toEqual(['Alice'])
+    expect(listedNames('#picked')).toEqual(['Bob'])
+    expect(sliceFaceCounts()).toEqual([3, 3])
+    expect(Array.from(document.querySelectorAll('.cake-slice-hovering image'), (image) => image.getAttribute('href')))
+      .toEqual([baumkuchenTop, baumkuchenSide, baumkuchenFront])
+
+    chooser.value = 'donauwelle'
+    chooser.dispatchEvent(new Event('change'))
+
+    expect(document.body.dataset.cake).toBe('donauwelle')
+    expect(document.querySelector('.cake-slice-hovering image:last-child')?.getAttribute('href')).not.toBe(baumkuchenFront)
+    expect(listedNames('#picked')).toEqual(['Bob'])
   })
 
   it('leaves crumbs as slices are served and restores the cake on reset', () => {

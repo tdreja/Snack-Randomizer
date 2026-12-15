@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 44">
+  <defs>
+    <linearGradient id="sponge">
+      <stop stop-color="#c38a50" />
+      <stop offset=".18" stop-color="#ebc884" />
+      <stop offset=".64" stop-color="#f4d99e" />
+      <stop offset=".94" stop-color="#dbac68" />
+      <stop offset="1" stop-color="#b87b47" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#sponge)" d="M0 0h64v44H0z" />
+  <g fill="none" stroke="#a46436" stroke-linecap="round">
+    <path opacity=".88" d="M0 7c9-1 14 2 24 1s14-2 23-1 12 1 17 0M0 11c11 1 16-1 25 0s15 1 22 0 12-1 17 0M0 15c8-1 14 1 24 1s14-2 22-1 12 1 18 0M0 19c10 2 18-1 26 0s13 1 21 0 12 0 17 0M0 23c7-1 15 2 23 1s15-2 23-1 12 1 18 0M0 27c10 1 16-1 25 0s16 1 24 0 11-1 15 0M0 31c9-1 17 2 26 1s12-2 21-1 12 1 17 0M0 35c10 2 17-1 27 0s12 1 20 0 12-1 17 0M0 39c7-1 17 2 24 1s14-2 23-1 12 1 17 0" />
+    <path opacity=".47" stroke-width=".8" d="M8 5h.2M28 6h.7m26-1h.3M12 10h.5m18 3h.3m22 0h.6M18 18h.4m35 3h.5M9 25h.6m26 0h.4m19 4h.3M14 30h.5m14 4h.6m18-1h.4M9 37h.5m27 0h.5m16 5h.4" />
+  </g>
+  <path fill="#4b271c" d="M0 0h64v3c-6 2-13 0-20 1-9 1-13-1-20 0S7 3 0 4z" />
+  <path fill="#9b5832" d="M0 42c8-1 14 1 24 0s16 1 26 0c6-1 9 0 14 0v2H0z" />
+</svg>
