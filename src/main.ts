@@ -5,11 +5,20 @@ import { setupInputRenderer } from './input-renderer'
 import { setupCakeRenderer } from './cake-renderer'
 import { getI18N, type I18N } from './I18N'
 import { currentLanguage, nextLanguage, toStorage } from './language'
+import faviconUrl from './assets/favicon.svg?inline'
 import englishFlag from './flags/en.svg?inline'
 import germanFlag from './flags/de.svg?inline'
 
 const namesStorageKey = 'snack-randomizer:names'
 const flags = { en: englishFlag, de: germanFlag }
+
+window.addEventListener('load', () => {
+  const favicon = document.createElement('link')
+  favicon.rel = 'icon'
+  favicon.type = 'image/svg+xml'
+  favicon.href = faviconUrl
+  document.head.append(favicon)
+}, { once: true })
 
 function loadNames(): NameEntry[] {
   try {
