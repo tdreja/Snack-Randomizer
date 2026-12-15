@@ -31,13 +31,17 @@ export function setupNamesRenderer(
     const picked = model.getPickedEntries()
     const currentPick = model.getCurrentPick()
     const canClear = eligible.length === 0 && currentPick !== undefined
+    const canReset = picked.length > 0 || model.getServedSliceCount() > 0
+    const roundFinished = eligible.length === 0 && !canClear && canReset
     toPickList.replaceChildren(...eligible.map((entry) => listItem(entry, i18n)))
     pickedList.replaceChildren(...picked.map((entry) => listItem(entry, i18n)))
     toPickEmpty.hidden = eligible.length > 0
     pickedEmpty.hidden = picked.length > 0
     drawButton.disabled = eligible.length === 0 && !canClear
+    drawButton.hidden = roundFinished
     drawButton.textContent = canClear ? i18n.clearLastPickButton : i18n.drawButton
-    resetButton.disabled = picked.length === 0 && model.getServedSliceCount() === 0
+    resetButton.disabled = !canReset
+    resetButton.classList.toggle('secondary', !roundFinished)
     renderCake(eligible)
 
     const summary = eligible.length > 0

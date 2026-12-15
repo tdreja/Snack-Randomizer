@@ -92,6 +92,7 @@ describe('Cake Randomizer', () => {
 
   it('starts empty and rejects submissions without any names', () => {
     expect(element<HTMLButtonElement>('#draw').disabled).toBe(true)
+    expect(element('#draw').hidden).toBe(false)
     expect(element<HTMLButtonElement>('#reset').disabled).toBe(true)
     expect(element('#to-pick-empty').hidden).toBe(false)
     expect(element('#picked-empty').hidden).toBe(false)
@@ -184,6 +185,7 @@ describe('Cake Randomizer', () => {
     draw.click()
     expect(listedNames('#picked')).toEqual(['Bob', 'Alice'])
     expect(draw.disabled).toBe(false)
+    expect(draw.hidden).toBe(false)
     expect(draw.textContent).toBe('Complete')
     expect(element('#to-pick-empty').hidden).toBe(false)
     expect(element('#status').innerText).toBe('Alice')
@@ -193,6 +195,8 @@ describe('Cake Randomizer', () => {
 
     draw.click()
     expect(draw.disabled).toBe(true)
+    expect(draw.hidden).toBe(true)
+    expect(reset.classList.contains('secondary')).toBe(false)
     expect(element('#status').innerText).toBe('No names left to pick. Add names or reset the picker.')
     expect(element('#status').hasAttribute('data-picked')).toBe(false)
     expect(sliceFaceCounts()).toEqual([])
@@ -206,6 +210,8 @@ describe('Cake Randomizer', () => {
     expect(listedNames('#to-pick')).toEqual(['Alice', 'Bob'])
     expect(listedNames('#picked')).toEqual([])
     expect(reset.disabled).toBe(true)
+    expect(reset.classList.contains('secondary')).toBe(true)
+    expect(draw.hidden).toBe(false)
     expect(element('#picked-empty').hidden).toBe(false)
     expect(sliceFaceCounts()).toEqual([2, 3])
     expect(cake.querySelectorAll('.cake-crumbs')).toHaveLength(0)

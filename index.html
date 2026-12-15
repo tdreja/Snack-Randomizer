@@ -9,34 +9,40 @@
     <main>
       <header class="page-header">
         <h1 data-i18n="title">Cake Randomizer</h1>
-        <button type="button" id="language-btn" class="secondary" hidden>
-          <img alt="" />
-          <span></span>
-        </button>
       </header>
 
       <section aria-labelledby="randomizer-heading">
         <h2 id="randomizer-heading" data-i18n="randomizerHeading">Randomizer</h2>
-        <div class="cake-picker">
-          <label for="cake-select" data-i18n="cakeLabel">Cake type</label>
-          <select id="cake-select"></select>
-        </div>
-        <div class="actions">
-          <button type="button" id="draw" disabled>Randomize</button>
-          <button type="button" id="reset" class="secondary" data-i18n="resetButton" disabled>Reset round</button>
-        </div>
-        <p id="status" role="status">No names yet</p>
-        <div id="cake" aria-hidden="true"></div>
-        <div class="round-lists">
-          <div>
-            <h3 data-i18n="toPickHeading">Waiting</h3>
-            <p id="to-pick-empty" class="empty" data-i18n="toPickEmpty">No names to pick.</p>
-            <ul id="to-pick"></ul>
+        <div class="round-controls">
+          <div class="cake-picker">
+            <label for="cake-select" data-i18n="cakeLabel">Cake type</label>
+            <select id="cake-select"></select>
           </div>
-          <div>
-            <h3 data-i18n="pickedHeading">Already selected</h3>
-            <p id="picked-empty" class="empty" data-i18n="pickedEmpty">No names picked yet.</p>
-            <ol id="picked"></ol>
+          <div class="actions">
+            <button type="button" id="draw" disabled>Randomize</button>
+            <button type="button" id="reset" class="secondary" data-i18n="resetButton" disabled>Reset round</button>
+          </div>
+          <button type="button" id="language-btn" class="secondary" hidden>
+            <img alt="" />
+            <span></span>
+          </button>
+        </div>
+        <div class="round-layout">
+          <div class="round-display">
+            <p id="status" role="status">No names yet</p>
+            <div id="cake" aria-hidden="true"></div>
+          </div>
+          <div class="round-lists">
+            <div>
+              <h3 id="to-pick-heading" data-i18n="toPickHeading">Waiting</h3>
+              <p id="to-pick-empty" class="empty" data-i18n="toPickEmpty">No names to pick.</p>
+              <ul id="to-pick" role="list" aria-labelledby="to-pick-heading" tabindex="0"></ul>
+            </div>
+            <div>
+              <h3 id="picked-heading" data-i18n="pickedHeading">Already selected</h3>
+              <p id="picked-empty" class="empty" data-i18n="pickedEmpty">No names picked yet.</p>
+              <ol id="picked" role="list" aria-labelledby="picked-heading" tabindex="0"></ol>
+            </div>
           </div>
         </div>
       </section>
