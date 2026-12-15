@@ -42,7 +42,10 @@ function slice({ top, side, front }: SliceFaces, id: string, index: number, show
   group.setAttribute('transform', `translate(${x} ${y})`)
 
   const faces = document.createElementNS(svgNamespace, 'g')
-  if (lifted) faces.classList.add('cake-slice-hovering')
+  if (lifted) {
+    faces.classList.add('cake-slice-hovering')
+    faces.style.setProperty('--cake-lift-distance', `${liftHeight}px`)
+  }
   faces.append(
     face(top, sliceWidth, `matrix(1 ${rowSlope} ${depthX / sliceWidth} ${depthY / sliceWidth} 0 0)`),
     face(side, cakeHeight, `matrix(1 ${rowSlope} 0 1 0 0)`),

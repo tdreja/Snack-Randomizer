@@ -25,14 +25,19 @@ export function setupCakeRenderer(model: RandomizerModel): (eligible: readonly {
     chooser.append(option)
   }
   chooser.value = loadCakeId()
+  let previousPickId: string | undefined
 
   function renderCake(eligible: readonly { id: string }[]): void {
     const cake = cakes.find(({ id }) => id === chooser.value) ?? donauwelle
+    const cakeChanged = document.body.dataset.cake !== cake.id
     document.body.dataset.cake = cake.id
     const layouts = model.getCakeLayouts(eligible)
     const layout = layouts.find(({ lifted }) => lifted)
       ?? layouts.find(({ resting }) => resting.length > 0)
       ?? layouts.findLast(({ served }) => served.length > 0)
+    const pickId = layout?.lifted?.entry.id
+    const animateLift = pickId !== undefined && (cakeChanged || pickId !== previousPickId)
+    previousPickId = pickId
     if (!layout) {
       display.replaceChildren()
       return
@@ -41,6 +46,7 @@ export function setupCakeRenderer(model: RandomizerModel): (eligible: readonly {
     const frameColumns = layouts.reduce((largest, { plateColumns }) => Math.max(largest, plateColumns), 0)
     const scene = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
     scene.setAttribute('focusable', 'false')
+    if (animateLift) scene.classList.add('cake-lifting')
     cake.render(scene, layout, frameColumns)
     display.replaceChildren(scene)
   }

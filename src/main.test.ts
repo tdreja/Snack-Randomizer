@@ -61,6 +61,7 @@ describe('Cake Randomizer', () => {
     expect(element('#draw').textContent).toBe('Leeren')
     expect(element('#status').innerText).toBe('Alice')
     expect(listedNames('#picked')).toEqual(['Alice'])
+    expect(document.querySelector('#cake .cake-lifting')).toBeNull()
     expect(input.value).toBe('Bob')
     expect(element('#names input').getAttribute('aria-label')).toBe('Namen bearbeiten')
     expect(element('#names button').getAttribute('aria-label')).toBe('Alice entfernen')
@@ -100,10 +101,12 @@ describe('Cake Randomizer', () => {
     expect(document.activeElement).toBe(element('#new-names'))
   })
 
-  it('switches to Baumkuchen artwork without losing the current round', () => {
+  it('replays the lift with new artwork when switching cake styles during a pick', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.99)
     addNames('Alice, Bob')
+    expect(document.querySelector('#cake .cake-lifting')).toBeNull()
     element<HTMLButtonElement>('#draw').click()
+    expect(document.querySelector('#cake .cake-lifting .cake-slice-hovering')).not.toBeNull()
 
     const chooser = element<HTMLSelectElement>('#cake-select')
     chooser.value = 'baumkuchen'
@@ -114,14 +117,15 @@ describe('Cake Randomizer', () => {
     expect(listedNames('#to-pick')).toEqual(['Alice'])
     expect(listedNames('#picked')).toEqual(['Bob'])
     expect(sliceFaceCounts()).toEqual([3, 3])
-    expect(Array.from(document.querySelectorAll('.cake-slice-hovering image'), (image) => image.getAttribute('href')))
+    expect(Array.from(document.querySelectorAll('.cake-lifting .cake-slice-hovering image'), (image) => image.getAttribute('href')))
       .toEqual([baumkuchenTop, baumkuchenSide, baumkuchenFront])
 
     chooser.value = 'donauwelle'
     chooser.dispatchEvent(new Event('change'))
 
     expect(document.body.dataset.cake).toBe('donauwelle')
-    expect(document.querySelector('.cake-slice-hovering image:last-child')?.getAttribute('href')).not.toBe(baumkuchenFront)
+    const liftedFront = document.querySelector('.cake-lifting .cake-slice-hovering image:last-child')!
+    expect(liftedFront.getAttribute('href')).not.toBe(baumkuchenFront)
     expect(listedNames('#picked')).toEqual(['Bob'])
   })
 
@@ -262,7 +266,7 @@ describe('Cake Randomizer', () => {
     draw.click()
     expect(display.children).toHaveLength(1)
     expect(sliceFaceCounts()).toEqual([2, 3, 3])
-    expect(display.querySelector('.cake-slice-hovering')).not.toBeNull()
+    expect(display.querySelector('.cake-lifting .cake-slice-hovering')).not.toBeNull()
     expect(display.querySelector('.cake-crumbs')).toBeNull()
 
     element<HTMLButtonElement>('#reset').click()

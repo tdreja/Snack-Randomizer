@@ -161,25 +161,49 @@ section {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cake-slice-hovering, .cake-slice-shadow {
-    animation: 1.8s ease-in-out infinite alternate;
+  .cake-lifting {
+    --cake-lift-duration: 400ms;
   }
 
   .cake-slice-hovering {
-    animation-name: cake-hover;
+    --cake-hover-top: -12px;
+    --cake-hover-right: 16px;
+    animation: cake-hover 1.8s ease-in-out infinite alternate;
   }
 
   .cake-slice-shadow {
-    animation-name: cake-shadow;
+    --cake-shadow-top-scale: 0.7;
+    --cake-shadow-top-opacity: 0.18;
+    animation: cake-shadow 1.8s ease-in-out infinite alternate;
+  }
+
+  .cake-lifting .cake-slice-hovering {
+    animation: cake-lift var(--cake-lift-duration) ease-in-out,
+      cake-hover 1.8s ease-in-out var(--cake-lift-duration) infinite alternate;
+  }
+
+  .cake-lifting .cake-slice-shadow {
+    animation: cake-lift-shadow var(--cake-lift-duration) ease-in-out,
+      cake-shadow 1.8s ease-in-out var(--cake-lift-duration) infinite alternate;
   }
 }
 
+@keyframes cake-lift {
+  from { transform: translateY(var(--cake-lift-distance)); }
+  to { transform: translate(var(--cake-hover-right), var(--cake-hover-top)); }
+}
+
+@keyframes cake-lift-shadow {
+  to { transform: scale(var(--cake-shadow-top-scale)); opacity: var(--cake-shadow-top-opacity); }
+}
+
 @keyframes cake-hover {
-  to { transform: translateY(-12px); }
+  from { transform: translate(var(--cake-hover-right), var(--cake-hover-top)); }
+  to { transform: translateX(var(--cake-hover-right)); }
 }
 
 @keyframes cake-shadow {
-  to { transform: scale(0.7); opacity: 0.18; }
+  from { transform: scale(var(--cake-shadow-top-scale)); opacity: var(--cake-shadow-top-opacity); }
 }
 
 .empty {
