@@ -20,6 +20,9 @@ body {
   --control-border: #987685;
   --accent: #822950;
   --accent-text: #fff;
+  --warning: #f3bb64;
+  --warning-outline: #ab4b09;
+  --warning-text: #2e1900;
 
   margin: 0;
   min-height: 100vh;
@@ -307,22 +310,30 @@ input {
 }
 
 button {
+  --button-color: var(--accent);
+
   color: var(--accent-text);
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--button-color);
+  border-color: var(--button-color);
   font-weight: 600;
   cursor: pointer;
 }
 
+.name-editor li:not([data-muted]) .mute-name {
+  --button-color: var(--warning-outline);
+  --button-hover-fill: var(--warning);
+  --button-hover-text: var(--warning-text);
+}
+
 button.secondary,
 button:not(.secondary):enabled:hover {
-  color: var(--accent);
+  color: var(--button-color);
   background: var(--surface);
 }
 
 button.secondary:enabled:hover {
-  color: var(--accent-text);
-  background: var(--accent);
+  color: var(--button-hover-text, var(--accent-text));
+  background: var(--button-hover-fill, var(--button-color));
 }
 
 button:disabled {

@@ -12,4 +12,6 @@ body[data-cake="baumkuchen"] {
   --panel-border: #e2c89f;
   --control-border: #947959;
   --accent: #3d5736;
+  --warning: #efb975;
+  --warning-outline: #aa4a0b;
 }

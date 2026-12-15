@@ -12,4 +12,6 @@ body[data-cake="christstollen"] {
   --panel-border: #b4c5a9;
   --control-border: #738776;
   --accent: #8d2834;
+  --warning: #f1cb77;
+  --warning-outline: #a75308;
 }

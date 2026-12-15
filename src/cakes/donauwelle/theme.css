@@ -12,4 +12,6 @@ body[data-cake="donauwelle"] {
   --panel-border: #edc7cd;
   --control-border: #a76e79;
   --accent: #8e2633;
+  --warning: #8bd5a7;
+  --warning-outline: #26764b;
 }

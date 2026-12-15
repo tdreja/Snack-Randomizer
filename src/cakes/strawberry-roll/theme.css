@@ -10,4 +10,6 @@ body[data-cake="strawberry-roll"] {
   --panel-border: #d3b6c4;
   --control-border: #946c7f;
   --accent: #982f56;
+  --warning: #aada84;
+  --warning-outline: #40771c;
 }

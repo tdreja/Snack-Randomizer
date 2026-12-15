@@ -12,4 +12,6 @@ body[data-cake="tiramisu"] {
   --panel-border: #e3c3a5;
   --control-border: #9c735c;
   --accent: #6a3d2c;
+  --warning: #9bd497;
+  --warning-outline: #347839;
 }
