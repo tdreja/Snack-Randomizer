@@ -1,0 +1,15 @@
+body[data-cake="tiramisu"] {
+  --page-background: linear-gradient(to bottom, #44291f, #754a35 48%, #bd9271);
+  --page-corner-art: url('./background.svg');
+  --page-corner-size: clamp(3.5rem, 14vw, 11rem);
+  --page-title: #fff6e8;
+  --text: #39251c;
+  --muted-text: #6a4b3b;
+  --surface: #fff0dc;
+  --list-background: #5a3527;
+  --list-text: #fff6e8;
+  --list-muted-text: #eed8c3;
+  --panel-border: #e3c3a5;
+  --control-border: #9c735c;
+  --accent: #6a3d2c;
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cocoa" x2="0%" y2="100%">
+      <stop stop-color="#a56b4f" />
+      <stop offset=".55" stop-color="#915439" />
+      <stop offset="1" stop-color="#81482f" />
+    </linearGradient>
+    <filter id="powder" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="matrix" values="0 0 0 0 .24  0 0 0 0 .10  0 0 0 0 .05  0 0 0 1.8 -.65" />
+    </filter>
+  </defs>
+  <path fill="url(#cocoa)" d="M0 0h64v64H0z" />
+  <path fill="#d4976a" opacity=".25" d="M0 6c16-4 34 8 64 3v10C40 22 17 10 0 14zM0 34c21 6 42-4 64 0v9C41 39 20 49 0 42z" />
+  <path filter="url(#powder)" d="M0 0h64v64H0z" />
+</svg>

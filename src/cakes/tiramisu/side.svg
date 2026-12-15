@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 44">
+  <defs>
+    <linearGradient id="cream" x2="0%" y2="100%">
+      <stop stop-color="#f2dcbc" />
+      <stop offset="1" stop-color="#d4aa7e" />
+    </linearGradient>
+    <linearGradient id="ladyfingers" x2="0%" y2="100%">
+      <stop stop-color="#bc8352" />
+      <stop offset="1" stop-color="#795033" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#cream)" d="M0 0h64v44H0z" />
+  <path fill="url(#ladyfingers)" d="M0 14c8 2 13-1 22 0s14 2 22 1 11-2 20-1v11c-8-1-12 2-20 1s-14-2-22-1S9 27 0 25zM0 35c7 1 12-1 21-1s16 2 24 1 12-1 19 0v9H0z" />
+  <path fill="#653a25" opacity=".6" d="M0 22c9 2 13-1 22-1s15 3 22 2 12-3 20-1v3c-8-1-12 2-20 1s-14-2-22-1S9 27 0 25zM0 42c8-1 15 1 23 0s14-1 21 0 14-1 20 0v2H0z" />
+  <path fill="#874e34" d="M0 0h64v2c-7 0-13 2-21 1s-15-1-22 0S7 2 0 2z" />
+  <g fill="none" stroke-linecap="round" opacity=".7">
+    <path stroke="#fff0d3" d="m4 8 3 1m5 21 5 1m4-22 4-1m5 22 3-1m8-20 5 1m1 20 4-1m5-20h4" />
+    <path stroke="#e5b282" d="m5 18 2 1m5 20 2-1m3-20 3-1m5 22 3 1m4-22 2 1m7 20 3-1m6-19 3-1m3 20 2 1" />
+  </g>
+</svg>
