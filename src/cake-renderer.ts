@@ -16,6 +16,7 @@ export function setupCakeRenderer(model: RandomizerModel): (eligible: readonly {
 
   function renderCake(eligible: readonly { id: string }[]): void {
     const cake = cakes.find(({ id }) => id === chooser.value) ?? donauwelle
+    document.body.dataset.cake = cake.id
     cake.render(scene, model.getCakeLayout(eligible))
   }
 

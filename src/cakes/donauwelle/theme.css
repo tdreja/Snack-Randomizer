@@ -1,0 +1,13 @@
+body[data-cake="donauwelle"] {
+  --page-background: linear-gradient(to bottom, #491322, #8e2633 48%, #f5b5bc);
+  --page-title: #fff7f8;
+  --text: #381b24;
+  --muted-text: #744752;
+  --surface: #ffe9ec;
+  --list-background: #902a3c;
+  --list-text: #fff7f8;
+  --list-muted-text: #ffdde4;
+  --panel-border: #edc7cd;
+  --control-border: #a76e79;
+  --accent: #8e2633;
+}

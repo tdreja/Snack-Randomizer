@@ -58,6 +58,7 @@ describe('Cake Randomizer', () => {
     expect(element('#status').innerText).toBe('Added 2 names. 2 names left to pick.')
     expect(input.value).toBe('')
     expect(element<HTMLSelectElement>('#cake-select').selectedOptions[0].textContent).toBe('Donauwelle')
+    expect(document.body.dataset.cake).toBe('donauwelle')
     expect(sliceFaceCounts()).toEqual([2, 3])
     const [aliceSlice, bobSlice] = Array.from(document.querySelectorAll('#cake [data-entry-id]'), (slice) =>
       slice.getAttribute('data-entry-id'))

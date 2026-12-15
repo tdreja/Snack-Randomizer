@@ -2,6 +2,7 @@ import type { CakeLayout } from '../../model'
 import top from './top.svg?inline'
 import side from './side.svg?inline'
 import front from './front.svg?inline'
+import './theme.css'
 
 const svgNamespace = 'http://www.w3.org/2000/svg'
 const sliceWidth = 64

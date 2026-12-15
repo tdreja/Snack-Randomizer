@@ -1,12 +1,26 @@
 :root {
   font-family: system-ui, sans-serif;
-  color: #2f1e28;
-  background: #fff7f2;
   line-height: 1.5;
 }
 
 body {
+  --page-background: #fff7f2;
+  --page-title: #2f1e28;
+  --text: #2f1e28;
+  --muted-text: #67535e;
+  --surface: #fff;
+  --list-background: #fbf0f4;
+  --list-text: var(--text);
+  --list-muted-text: var(--muted-text);
+  --panel-border: #e8d5dc;
+  --control-border: #987685;
+  --accent: #822950;
+  --accent-text: #fff;
+
   margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--page-background);
 }
 
 main {
@@ -21,6 +35,7 @@ h1, h2, h3, p {
 
 h1 {
   margin-bottom: 1rem;
+  color: var(--page-title);
 }
 
 h2 {
@@ -30,9 +45,9 @@ h2 {
 section {
   margin-bottom: 1rem;
   padding: clamp(1rem, 4vw, 1.5rem);
-  border: 1px solid #e8d5dc;
+  border: 1px solid var(--panel-border);
   border-radius: 1rem;
-  background: #fff;
+  background: var(--surface);
 }
 
 .round-lists {
@@ -44,7 +59,8 @@ section {
 .round-lists > div {
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
-  background: #fbf0f4;
+  color: var(--list-text);
+  background: var(--list-background);
   overflow-wrap: anywhere;
 }
 
@@ -71,6 +87,7 @@ section {
 }
 
 #status[data-picked] {
+  color: var(--accent);
   font-size: clamp(2.5rem, 8vw, 4rem);
   font-weight: 700;
   line-height: 1.1;
@@ -107,7 +124,11 @@ section {
 }
 
 .empty {
-  color: #67535e;
+  color: var(--muted-text);
+}
+
+.round-lists .empty {
+  color: var(--list-muted-text);
 }
 
 .name-editor {
@@ -133,14 +154,14 @@ form .input-row {
 
 input, button, select {
   font: inherit;
-  border: 1px solid #987685;
+  border: 1px solid var(--control-border);
   border-radius: 0.5rem;
   padding: 0.5rem 0.75rem;
 }
 
 input, select {
   color: inherit;
-  background: #fff;
+  background: var(--surface);
 }
 
 input {
@@ -149,16 +170,16 @@ input {
 }
 
 button {
-  color: #fff;
-  background: #822950;
-  border-color: #822950;
+  color: var(--accent-text);
+  background: var(--accent);
+  border-color: var(--accent);
   font-weight: 600;
   cursor: pointer;
 }
 
 button.secondary {
-  color: #6d2546;
-  background: #fff;
+  color: var(--accent);
+  background: var(--surface);
 }
 
 button:disabled {
@@ -167,6 +188,6 @@ button:disabled {
 }
 
 :focus-visible {
-  outline: 2px solid #822950;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
