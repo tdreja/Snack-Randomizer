@@ -31,6 +31,7 @@ async function loadApp(): Promise<void> {
 
 beforeEach(async () => {
   localStorage.clear()
+  vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('en-GB')
   await loadApp()
 })
 
@@ -41,7 +42,6 @@ afterEach(() => {
 
 describe('Cake Randomizer', () => {
   it('switches languages without losing the current pick or draft and remembers the choice', async () => {
-    vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('en-GB')
     vi.spyOn(Math, 'random').mockReturnValue(0)
     addNames('Alice')
     const input = element<HTMLInputElement>('#new-names')
@@ -51,13 +51,14 @@ describe('Cake Randomizer', () => {
     const switchLanguage = element<HTMLButtonElement>('#language-btn')
     const germanFlag = switchLanguage.querySelector('img')!.src
     expect(switchLanguage.lang).toBe('de')
-    expect(switchLanguage.textContent).toContain('auf Deutsch')
+    expect(switchLanguage.querySelector('span')?.textContent).toBe('Deutsch')
+    expect(switchLanguage.getAttribute('aria-label')).toBe('Sprache auf Deutsch umstellen')
     switchLanguage.click()
 
     expect(document.documentElement.lang).toBe('de')
-    expect(document.title).toBe('Kuchen-Los')
-    expect(element('#randomizer-heading').textContent).toBe('Auslosung')
-    expect(element('#draw').textContent).toBe('Letzten Namen ausblenden')
+    expect(document.title).toBe('Namen zufällig wählen')
+    expect(element('#randomizer-heading').textContent).toBe('Zufallsgenerator')
+    expect(element('#draw').textContent).toBe('Leeren')
     expect(element('#status').innerText).toBe('Alice')
     expect(listedNames('#picked')).toEqual(['Alice'])
     expect(input.value).toBe('Bob')
@@ -124,6 +125,24 @@ describe('Cake Randomizer', () => {
     expect(listedNames('#picked')).toEqual(['Bob'])
   })
 
+  it('restores the saved cake on reload and falls back when it is unknown', async () => {
+    const chooser = element<HTMLSelectElement>('#cake-select')
+    chooser.value = 'baumkuchen'
+    chooser.dispatchEvent(new Event('change'))
+
+    expect(localStorage.getItem('cake-randomizer:cake')).toBe('baumkuchen')
+    await loadApp()
+
+    expect(element<HTMLSelectElement>('#cake-select').value).toBe('baumkuchen')
+    expect(document.body.dataset.cake).toBe('baumkuchen')
+
+    localStorage.setItem('cake-randomizer:cake', 'unknown-cake')
+    await loadApp()
+
+    expect(element<HTMLSelectElement>('#cake-select').value).toBe('donauwelle')
+    expect(document.body.dataset.cake).toBe('donauwelle')
+  })
+
   it('leaves crumbs as slices are served and restores the cake on reset', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.99)
     const draw = element<HTMLButtonElement>('#draw')
@@ -159,7 +178,7 @@ describe('Cake Randomizer', () => {
     draw.click()
     expect(listedNames('#picked')).toEqual(['Bob', 'Alice'])
     expect(draw.disabled).toBe(false)
-    expect(draw.textContent).toBe('Clear last pick')
+    expect(draw.textContent).toBe('Clear')
     expect(element('#to-pick-empty').hidden).toBe(false)
     expect(element('#status').innerText).toBe('Alice')
     expect(sliceFaceCounts()).toEqual([3])

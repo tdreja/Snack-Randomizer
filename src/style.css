@@ -23,10 +23,19 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--text);
+  background: var(--page-background);
+  isolation: isolate;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     var(--page-corner-art) left var(--page-corner-inset) bottom 0.5rem / var(--page-corner-size) auto no-repeat,
-    var(--page-corner-art) right var(--page-corner-inset) bottom 0.5rem / var(--page-corner-size) auto no-repeat,
-    var(--page-background);
+    var(--page-corner-art) right var(--page-corner-inset) bottom 0.5rem / var(--page-corner-size) auto no-repeat;
 }
 
 main {
