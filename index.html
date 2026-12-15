@@ -18,23 +18,23 @@
       <section aria-labelledby="randomizer-heading">
         <h2 id="randomizer-heading" data-i18n="randomizerHeading">Randomizer</h2>
         <div class="cake-picker">
-          <label for="cake-select" data-i18n="cakeLabel">Cake</label>
+          <label for="cake-select" data-i18n="cakeLabel">Cake type</label>
           <select id="cake-select"></select>
         </div>
         <div class="actions">
-          <button type="button" id="draw" disabled>Draw a name</button>
-          <button type="button" id="reset" class="secondary" data-i18n="resetButton" disabled>Reset picker</button>
+          <button type="button" id="draw" disabled>Randomize</button>
+          <button type="button" id="reset" class="secondary" data-i18n="resetButton" disabled>Reset round</button>
         </div>
-        <p id="status" role="status">Add at least one name to start.</p>
+        <p id="status" role="status">No names yet</p>
         <div id="cake" aria-hidden="true"></div>
         <div class="round-lists">
           <div>
-            <h3 data-i18n="toPickHeading">To pick</h3>
+            <h3 data-i18n="toPickHeading">Waiting</h3>
             <p id="to-pick-empty" class="empty" data-i18n="toPickEmpty">No names to pick.</p>
             <ul id="to-pick"></ul>
           </div>
           <div>
-            <h3 data-i18n="pickedHeading">Picked</h3>
+            <h3 data-i18n="pickedHeading">Already selected</h3>
             <p id="picked-empty" class="empty" data-i18n="pickedEmpty">No names picked yet.</p>
             <ol id="picked"></ol>
           </div>
@@ -48,7 +48,7 @@
           <label for="new-names" data-i18n="addNamesLabel">Add names</label>
           <p id="add-help" class="empty" data-i18n="addNamesHelp">Separate multiple names with commas.</p>
           <div class="input-row">
-            <input id="new-names" type="text" placeholder="Alice, Bob, Charlie" aria-describedby="add-help" required />
+            <input id="new-names" type="text" placeholder="Input names" aria-describedby="add-help" required />
             <button type="submit" data-i18n="addButton">Add</button>
           </div>
         </form>

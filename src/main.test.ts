@@ -51,21 +51,23 @@ describe('Cake Randomizer', () => {
     const switchLanguage = element<HTMLButtonElement>('#language-btn')
     const germanFlag = switchLanguage.querySelector('img')!.src
     expect(switchLanguage.lang).toBe('de')
-    expect(switchLanguage.querySelector('span')?.textContent).toBe('Deutsch')
+    expect(switchLanguage.querySelector('span')?.textContent).toBe('auf Deutsch')
     expect(switchLanguage.getAttribute('aria-label')).toBe('Sprache auf Deutsch umstellen')
     switchLanguage.click()
 
     expect(document.documentElement.lang).toBe('de')
-    expect(document.title).toBe('Namen zufällig wählen')
+    expect(document.title).toBe('Cake Randomizer')
     expect(element('#randomizer-heading').textContent).toBe('Zufallsgenerator')
-    expect(element('#draw').textContent).toBe('Leeren')
+    expect(element('#draw').textContent).toBe('Fertig')
     expect(element('#status').innerText).toBe('Alice')
     expect(listedNames('#picked')).toEqual(['Alice'])
     expect(document.querySelector('#cake .cake-lifting')).toBeNull()
     expect(input.value).toBe('Bob')
+    expect(input.placeholder).toBe('Namen eingeben')
     expect(element('#names input').getAttribute('aria-label')).toBe('Namen bearbeiten')
-    expect(element('#names button').getAttribute('aria-label')).toBe('Alice entfernen')
+    expect(element('#names button').getAttribute('aria-label')).toBe('Alice löschen')
     expect(switchLanguage.lang).toBe('en')
+    expect(switchLanguage.querySelector('span')?.textContent).toBe('to English')
     expect(switchLanguage.querySelector('img')!.src).not.toBe(germanFlag)
 
     await loadApp()
@@ -97,7 +99,7 @@ describe('Cake Randomizer', () => {
     addNames(' , , ')
 
     expect(listedNames('#to-pick')).toEqual([])
-    expect(element('#status').innerText).toBe('Enter a name before adding. Add at least one name to start.')
+    expect(element('#status').innerText).toBe('Enter a name before adding. No names yet')
     expect(document.activeElement).toBe(element('#new-names'))
   })
 
@@ -182,7 +184,7 @@ describe('Cake Randomizer', () => {
     draw.click()
     expect(listedNames('#picked')).toEqual(['Bob', 'Alice'])
     expect(draw.disabled).toBe(false)
-    expect(draw.textContent).toBe('Clear')
+    expect(draw.textContent).toBe('Complete')
     expect(element('#to-pick-empty').hidden).toBe(false)
     expect(element('#status').innerText).toBe('Alice')
     expect(sliceFaceCounts()).toEqual([3])
@@ -288,12 +290,12 @@ describe('Cake Randomizer', () => {
     edit.value = ' Charlie '
     edit.dispatchEvent(new Event('input'))
     expect(listedNames('#to-pick')).toEqual(['Charlie'])
-    expect(remove.getAttribute('aria-label')).toBe('Remove Charlie')
+    expect(remove.getAttribute('aria-label')).toBe('Delete Charlie')
 
     remove.click()
     expect(document.querySelector('#names li')).toBeNull()
     expect(listedNames('#to-pick')).toEqual([])
-    expect(element('#status').innerText).toBe('Removed Charlie. Add at least one name to start.')
+    expect(element('#status').innerText).toBe('Removed Charlie. No names yet')
     expect(document.activeElement).toBe(element('#new-names'))
   })
 
