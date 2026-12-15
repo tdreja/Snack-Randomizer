@@ -15,6 +15,7 @@ export interface CakeLayout {
   lifted?: CurrentPick
 }
 
+const minSlicesPerCake = 3
 const maxSlicesPerCake = 10
 
 function createId(): string {
@@ -97,8 +98,10 @@ export class RandomizerModel {
 
     for (let start = 0; start < totalSlots;) {
       const remaining = totalSlots - start
-      // Leave two slices for the last cake when filling this one would leave only one.
-      const plateColumns = remaining === maxSlicesPerCake + 1 ? maxSlicesPerCake - 1 : Math.min(remaining, maxSlicesPerCake)
+      // When another cake is needed, leave at least three slices for it.
+      const plateColumns = remaining <= maxSlicesPerCake
+        ? remaining
+        : Math.min(maxSlicesPerCake, remaining - minSlicesPerCake)
       const cake: CakeLayout = { plateColumns, resting: [], served: [] }
 
       for (let slot = 0; slot < plateColumns; slot++) {

@@ -246,28 +246,28 @@ describe('Cake Randomizer', () => {
     const display = document.querySelector('#cake')!
 
     expect(display.children).toHaveLength(1)
-    expect(sliceFaceCounts()).toHaveLength(9)
+    expect(sliceFaceCounts()).toHaveLength(8)
 
     draw.click()
     expect(listedNames('#picked')).toEqual(['Name 11'])
     expect(display.querySelector('.cake-slice-hovering')).not.toBeNull()
 
-    for (let pick = 2; pick <= 9; pick++) {
+    for (let pick = 2; pick <= 8; pick++) {
       draw.click()
       expect(display.children).toHaveLength(1)
-      expect(sliceFaceCounts()).toHaveLength(10 - pick)
+      expect(sliceFaceCounts()).toHaveLength(9 - pick)
       expect(display.querySelectorAll('.cake-crumbs')).toHaveLength(pick - 1)
     }
 
     draw.click()
     expect(display.children).toHaveLength(1)
-    expect(sliceFaceCounts()).toEqual([3, 3])
+    expect(sliceFaceCounts()).toEqual([2, 3, 3])
     expect(display.querySelector('.cake-slice-hovering')).not.toBeNull()
     expect(display.querySelector('.cake-crumbs')).toBeNull()
 
     element<HTMLButtonElement>('#reset').click()
     expect(display.children).toHaveLength(1)
-    expect(sliceFaceCounts()).toHaveLength(9)
+    expect(sliceFaceCounts()).toHaveLength(8)
     expect(display.querySelector('.cake-crumbs')).toBeNull()
   })
 

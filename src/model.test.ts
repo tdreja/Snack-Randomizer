@@ -5,11 +5,15 @@ afterEach(() => vi.restoreAllMocks())
 
 describe('RandomizerModel', () => {
   it.each([
+    { people: 0, slices: [] },
+    { people: 1, slices: [1] },
+    { people: 2, slices: [2] },
+    { people: 3, slices: [3] },
     { people: 10, slices: [10] },
-    { people: 11, slices: [9, 2] },
-    { people: 12, slices: [10, 2] },
+    { people: 11, slices: [8, 3] },
+    { people: 12, slices: [9, 3] },
     { people: 13, slices: [10, 3] },
-    { people: 21, slices: [10, 9, 2] },
+    { people: 21, slices: [10, 8, 3] },
   ])('splits $people people into cakes with $slices slices', ({ people, slices }) => {
     const entries = Array.from({ length: people }, (_, index) => ({ id: String(index), name: `Name ${index + 1}` }))
     const model = new RandomizerModel(entries)
