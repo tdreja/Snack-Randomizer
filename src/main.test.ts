@@ -37,6 +37,52 @@ afterEach(() => {
 })
 
 describe('Cake Randomizer', () => {
+  it('switches languages without losing the current pick or draft and remembers the choice', async () => {
+    vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('en-GB')
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    addNames('Alice')
+    const input = element<HTMLInputElement>('#new-names')
+    input.value = 'Bob'
+    element<HTMLButtonElement>('#draw').click()
+
+    const switchLanguage = element<HTMLButtonElement>('#language-btn')
+    const germanFlag = switchLanguage.querySelector('img')!.src
+    expect(switchLanguage.lang).toBe('de')
+    expect(switchLanguage.textContent).toContain('auf Deutsch')
+    switchLanguage.click()
+
+    expect(document.documentElement.lang).toBe('de')
+    expect(document.title).toBe('Kuchen-Los')
+    expect(element('#randomizer-heading').textContent).toBe('Auslosung')
+    expect(element('#draw').textContent).toBe('Letzten Namen ausblenden')
+    expect(element('#status').innerText).toBe('Alice')
+    expect(listedNames('#picked')).toEqual(['Alice'])
+    expect(input.value).toBe('Bob')
+    expect(element('#names input').getAttribute('aria-label')).toBe('Namen bearbeiten')
+    expect(element('#names button').getAttribute('aria-label')).toBe('Alice entfernen')
+    expect(switchLanguage.lang).toBe('en')
+    expect(switchLanguage.querySelector('img')!.src).not.toBe(germanFlag)
+
+    await loadApp()
+
+    expect(document.documentElement.lang).toBe('de')
+    expect(element('#status').innerText).toBe('Noch 1 Name auf der Warteliste.')
+    element<HTMLButtonElement>('#language-btn').click()
+    expect(document.documentElement.lang).toBe('en')
+    expect(element('#status').innerText).toBe('1 name left to pick.')
+  })
+
+  it('uses the browser language when there is no supported saved preference', async () => {
+    vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('de-AT')
+    localStorage.setItem('cake-randomizer:language', 'fr')
+    await loadApp()
+    expect(document.documentElement.lang).toBe('de')
+
+    vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('fr-FR')
+    await loadApp()
+    expect(document.documentElement.lang).toBe('en')
+  })
+
   it('starts empty and rejects submissions without any names', () => {
     expect(element<HTMLButtonElement>('#draw').disabled).toBe(true)
     expect(element<HTMLButtonElement>('#reset').disabled).toBe(true)

@@ -45,9 +45,24 @@ h1, h2, h3, p {
   margin: 0;
 }
 
-h1 {
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
   margin-bottom: 1rem;
+}
+
+h1 {
   color: var(--page-title);
+}
+
+#language-btn img {
+  width: 1.5rem;
+  height: 1rem;
+  object-fit: contain;
+  vertical-align: middle;
 }
 
 h2 {
