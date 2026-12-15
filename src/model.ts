@@ -17,7 +17,7 @@ export interface CakeLayout {
 }
 
 const minSlicesPerCake = 3
-const maxSlicesPerCake = 10
+const maxSlicesPerCake = 6
 
 function getPlateColumns(remaining: number): number {
   // When another cake is needed, leave at least three slices for it.

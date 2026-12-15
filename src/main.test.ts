@@ -366,21 +366,21 @@ describe('Snack Randomizer', () => {
 
   it('reveals the next cake only after the last lifted slice of the first cake is served', () => {
     vi.spyOn(Math, 'random').mockReturnValueOnce(0.99).mockReturnValue(0)
-    addNames(Array.from({ length: 11 }, (_, index) => `Name ${index + 1}`).join(', '))
+    addNames(Array.from({ length: 9 }, (_, index) => `Name ${index + 1}`).join(', '))
     const draw = element<HTMLButtonElement>('#draw')
     const display = document.querySelector('#cake')!
 
     expect(display.children).toHaveLength(1)
-    expect(sliceFaceCounts()).toHaveLength(8)
+    expect(sliceFaceCounts()).toHaveLength(6)
 
     draw.click()
-    expect(listedNames('#picked')).toEqual(['Name 11'])
+    expect(listedNames('#picked')).toEqual(['Name 9'])
     expect(display.querySelector('.cake-slice-hovering')).not.toBeNull()
 
-    for (let pick = 2; pick <= 8; pick++) {
+    for (let pick = 2; pick <= 6; pick++) {
       draw.click()
       expect(display.children).toHaveLength(1)
-      expect(sliceFaceCounts()).toHaveLength(9 - pick)
+      expect(sliceFaceCounts()).toHaveLength(7 - pick)
       expect(display.querySelectorAll('.cake-crumbs')).toHaveLength(pick - 1)
     }
 
@@ -392,7 +392,7 @@ describe('Snack Randomizer', () => {
 
     element<HTMLButtonElement>('#reset').click()
     expect(display.children).toHaveLength(1)
-    expect(sliceFaceCounts()).toHaveLength(8)
+    expect(sliceFaceCounts()).toHaveLength(6)
     expect(display.querySelector('.cake-crumbs')).toBeNull()
   })
 

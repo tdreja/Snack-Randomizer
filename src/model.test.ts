@@ -9,11 +9,11 @@ describe('RandomizerModel', () => {
     { people: 1, slices: [1] },
     { people: 2, slices: [2] },
     { people: 3, slices: [3] },
-    { people: 10, slices: [10] },
-    { people: 11, slices: [8, 3] },
-    { people: 12, slices: [9, 3] },
-    { people: 13, slices: [10, 3] },
-    { people: 21, slices: [10, 8, 3] },
+    { people: 6, slices: [6] },
+    { people: 7, slices: [4, 3] },
+    { people: 8, slices: [5, 3] },
+    { people: 9, slices: [6, 3] },
+    { people: 13, slices: [6, 4, 3] },
   ])('splits $people people into cakes with $slices slices', ({ people, slices }) => {
     const entries = Array.from({ length: people }, (_, index) => ({ id: String(index), name: `Name ${index + 1}` }))
     const model = new RandomizerModel(entries)
@@ -102,16 +102,16 @@ describe('RandomizerModel', () => {
   })
 
   it('keeps the current pick at the right edge of the first cake after a rebuild across multiple cakes', () => {
-    const entries = Array.from({ length: 12 }, (_, index) => ({ id: String(index), name: `Name ${index + 1}` }))
+    const entries = Array.from({ length: 9 }, (_, index) => ({ id: String(index), name: `Name ${index + 1}` }))
     const model = new RandomizerModel(entries)
     vi.spyOn(Math, 'random').mockReturnValue(0)
     const pick = model.draw()
 
-    model.setMuted('11', true)
+    model.setMuted('8', true)
 
     const [first, second] = model.getCakeLayouts(model.getEligibleEntries())
-    expect(first).toMatchObject({ plateColumns: 8, lifted: { entry: pick, sliceIndex: 7 } })
-    expect(first.resting.map(({ slot }) => slot)).toEqual([0, 1, 2, 3, 4, 5, 6])
+    expect(first).toMatchObject({ plateColumns: 5, lifted: { entry: pick, sliceIndex: 4 } })
+    expect(first.resting.map(({ slot }) => slot)).toEqual([0, 1, 2, 3])
     expect(second.plateColumns).toBe(3)
     expect(second.resting.map(({ slot }) => slot)).toEqual([0, 1, 2])
   })
