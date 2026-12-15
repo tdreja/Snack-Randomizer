@@ -39,10 +39,31 @@ beforeEach(async () => {
 
 afterEach(() => {
   vi.restoreAllMocks()
+  window.history.replaceState(null, '', '/')
   document.body.replaceChildren()
 })
 
 describe('Snack Randomizer', () => {
+  it('imports only new names from the URL and keeps them after reload', async () => {
+    localStorage.setItem('snack-randomizer:names', JSON.stringify([
+      { id: 'existing', name: 'Alice', muted: true },
+    ]))
+    window.history.replaceState(null, '', '/?keep=1&add=alice&add=Bob%2C%20Chlo%C3%A9%3B%20Bob&add=BOB&add=%20#names')
+
+    await loadApp()
+
+    expect(listedNames('#to-pick')).toEqual(['Bob', 'Chloé'])
+    expect(Array.from(document.querySelectorAll<HTMLInputElement>('#names input'), (input) => input.value))
+      .toEqual(['Alice', 'Bob', 'Chloé'])
+    expect(element('#names li').hasAttribute('data-muted')).toBe(true)
+    expect(window.location.search).toBe('?keep=1')
+    expect(window.location.hash).toBe('#names')
+
+    await loadApp()
+
+    expect(listedNames('#to-pick')).toEqual(['Bob', 'Chloé'])
+  })
+
   it('switches languages without losing the current pick or draft and remembers the choice', async () => {
     vi.spyOn(Math, 'random').mockReturnValue(0)
     addNames('Alice')

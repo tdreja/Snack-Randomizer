@@ -37,6 +37,49 @@ function loadNames(): NameEntry[] {
 }
 
 const model = new RandomizerModel(loadNames())
+
+function saveNames(): boolean {
+  try {
+    localStorage.setItem(namesStorageKey, JSON.stringify(model.getEntries()))
+    return true
+  } catch {
+    // Keep the list usable in memory if the browser blocks storage or runs out of space.
+    return false
+  }
+}
+
+function importNamesFromUrl(): void {
+  const url = new URL(window.location.href)
+  const values = url.searchParams.getAll('add')
+  if (values.length === 0) return
+
+  const existingNames = new Set(model.getEntries().map(({ name }) => name.toLowerCase()))
+  let added = false
+  for (const value of values) {
+    for (const part of value.split(/[,;]/)) {
+      const name = part.trim()
+      const key = name.toLowerCase()
+      if (!name || existingNames.has(key)) continue
+
+      model.addEntry(name)
+      existingNames.add(key)
+      added = true
+    }
+  }
+
+  // Keep the import link available for a retry if the new names couldn't be saved.
+  if (added && !saveNames()) return
+
+  url.searchParams.delete('add')
+  try {
+    window.history.replaceState(window.history.state, '', url.href)
+  } catch {
+    // Some browsers restrict changing the query string of a standalone file URL.
+  }
+}
+
+importNamesFromUrl()
+
 const newNames = document.querySelector<HTMLInputElement>('#new-names')!
 const languageButton = document.querySelector<HTMLButtonElement>('#language-btn')!
 const languageFlag = languageButton.querySelector('img')!
@@ -46,13 +89,7 @@ const text = () => getI18N(language)
 
 const renderCake = setupCakeRenderer(model)
 const renderNames = setupNamesRenderer(model, () => newNames.focus(), renderCake, text)
-const renderInputLabels = setupInputRenderer(model, newNames, renderNames, () => {
-  try {
-    localStorage.setItem(namesStorageKey, JSON.stringify(model.getEntries()))
-  } catch {
-    // Keep the list usable in memory if the browser blocks storage or runs out of space.
-  }
-}, text)
+const renderInputLabels = setupInputRenderer(model, newNames, renderNames, saveNames, text)
 
 function renderLanguage(): void {
   const i18n = text()
