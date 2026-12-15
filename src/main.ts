@@ -8,12 +8,12 @@ import { currentLanguage, nextLanguage, toStorage } from './language'
 import englishFlag from './flags/en.svg?inline'
 import germanFlag from './flags/de.svg?inline'
 
-const namesStorageKey = 'cake-randomizer:names'
+const namesStorageKey = 'snack-randomizer:names'
 const flags = { en: englishFlag, de: germanFlag }
 
 function loadNames(): NameEntry[] {
   try {
-    const stored = localStorage.getItem(namesStorageKey)
+    const stored = localStorage.getItem(namesStorageKey) ?? localStorage.getItem('cake-randomizer:names')
     if (stored === null) return []
 
     const entries: unknown = JSON.parse(stored)

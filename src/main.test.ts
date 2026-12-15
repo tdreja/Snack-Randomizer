@@ -83,7 +83,7 @@ describe('Snack Randomizer', () => {
 
   it('uses the browser language when there is no supported saved preference', async () => {
     vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('de-AT')
-    localStorage.setItem('cake-randomizer:language', 'fr')
+    localStorage.setItem('snack-randomizer:language', 'fr')
     await loadApp()
     expect(document.documentElement.lang).toBe('de')
 
@@ -139,17 +139,34 @@ describe('Snack Randomizer', () => {
     chooser.value = 'baumkuchen'
     chooser.dispatchEvent(new Event('change'))
 
-    expect(localStorage.getItem('cake-randomizer:cake')).toBe('baumkuchen')
+    expect(localStorage.getItem('snack-randomizer:cake')).toBe('baumkuchen')
     await loadApp()
 
     expect(element<HTMLSelectElement>('#cake-select').value).toBe('baumkuchen')
     expect(document.body.dataset.cake).toBe('baumkuchen')
 
-    localStorage.setItem('cake-randomizer:cake', 'unknown-cake')
+    localStorage.setItem('snack-randomizer:cake', 'unknown-cake')
     await loadApp()
 
     expect(element<HTMLSelectElement>('#cake-select').value).toBe('donauwelle')
     expect(document.body.dataset.cake).toBe('donauwelle')
+  })
+
+  it('restores names, language, and snack saved before the project rename', async () => {
+    localStorage.setItem('cake-randomizer:names', JSON.stringify([{ id: 'alice', name: 'Alice' }]))
+    localStorage.setItem('cake-randomizer:language', 'de')
+    localStorage.setItem('cake-randomizer:cake', 'tiramisu')
+
+    await loadApp()
+
+    expect(listedNames('#to-pick')).toEqual(['Alice'])
+    expect(document.documentElement.lang).toBe('de')
+    expect(element<HTMLSelectElement>('#cake-select').value).toBe('tiramisu')
+
+    element<HTMLButtonElement>('#names button').click()
+    await loadApp()
+
+    expect(listedNames('#to-pick')).toEqual([])
   })
 
   it('leaves crumbs as slices are served and restores the cake on reset', () => {
@@ -308,7 +325,7 @@ describe('Snack Randomizer', () => {
   })
 
   it('restores edited names and their IDs without restoring the previous round', async () => {
-    const storageKey = 'cake-randomizer:names'
+    const storageKey = 'snack-randomizer:names'
     const sliceIds = () => Array.from(document.querySelectorAll('#cake [data-entry-id]'),
       (slice) => slice.getAttribute('data-entry-id'))
     addNames('Alice, Alice, Bob, Charlie')

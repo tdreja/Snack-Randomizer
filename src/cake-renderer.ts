@@ -4,11 +4,11 @@ import { baumkuchen } from './cakes/baumkuchen'
 import { tiramisu } from './cakes/tiramisu'
 
 const cakes = [donauwelle, baumkuchen, tiramisu]
-const cakeStorageKey = 'cake-randomizer:cake'
+const cakeStorageKey = 'snack-randomizer:cake'
 
 function loadCakeId(): string {
   try {
-    const stored = localStorage.getItem(cakeStorageKey)
+    const stored = localStorage.getItem(cakeStorageKey) ?? localStorage.getItem('cake-randomizer:cake')
     return cakes.find(({ id }) => id === stored)?.id ?? donauwelle.id
   } catch {
     return donauwelle.id

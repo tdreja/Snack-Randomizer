@@ -2,11 +2,11 @@ export const LANGUAGES = ['en', 'de'] as const
 export type Language = (typeof LANGUAGES)[number]
 
 const DEFAULT_LANGUAGE: Language = 'en'
-const storageKey = 'cake-randomizer:language'
+const storageKey = 'snack-randomizer:language'
 
 export function currentLanguage(): Language {
   try {
-    const stored = localStorage.getItem(storageKey)
+    const stored = localStorage.getItem(storageKey) ?? localStorage.getItem('cake-randomizer:language')
     if (stored === 'en' || stored === 'de') return stored
   } catch {
     // Fall back to the browser language when storage is unavailable.
