@@ -314,9 +314,15 @@ button {
   cursor: pointer;
 }
 
-button.secondary {
+button.secondary,
+button:not(.secondary):enabled:hover {
   color: var(--accent);
   background: var(--surface);
+}
+
+button.secondary:enabled:hover {
+  color: var(--accent-text);
+  background: var(--accent);
 }
 
 button:disabled {
