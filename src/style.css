@@ -5,6 +5,9 @@
 
 body {
   --page-background: #fff7f2;
+  --page-corner-art: none;
+  --page-corner-size: 0px;
+  --page-corner-inset: clamp(0.5rem, 2vw, 1.5rem);
   --page-title: #2f1e28;
   --text: #2f1e28;
   --muted-text: #67535e;
@@ -20,13 +23,22 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--text);
-  background: var(--page-background);
+  background:
+    var(--page-corner-art) left var(--page-corner-inset) bottom 0.5rem / var(--page-corner-size) auto no-repeat,
+    var(--page-corner-art) right var(--page-corner-inset) bottom 0.5rem / var(--page-corner-size) auto no-repeat,
+    var(--page-background);
 }
 
 main {
   max-width: 46rem;
   margin: 0 auto;
   padding: clamp(1rem, 5vw, 3rem);
+}
+
+@media (max-width: 64rem) {
+  main {
+    padding-bottom: calc(clamp(1rem, 5vw, 3rem) + var(--page-corner-size));
+  }
 }
 
 h1, h2, h3, p {
