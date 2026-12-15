@@ -125,14 +125,33 @@ section {
   display: none;
 }
 
+.cake-slice-shadow {
+  fill: #263d3d;
+  filter: blur(4px);
+  opacity: 0.28;
+  transform-origin: 0 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .cake-slice-hovering, .cake-slice-shadow {
+    animation: 1.8s ease-in-out infinite alternate;
+  }
+
   .cake-slice-hovering {
-    animation: cake-hover 1.8s ease-in-out infinite alternate;
+    animation-name: cake-hover;
+  }
+
+  .cake-slice-shadow {
+    animation-name: cake-shadow;
   }
 }
 
 @keyframes cake-hover {
   to { transform: translateY(-12px); }
+}
+
+@keyframes cake-shadow {
+  to { transform: scale(0.7); opacity: 0.18; }
 }
 
 .empty {

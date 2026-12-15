@@ -88,6 +88,20 @@ function plate(width: number, rise: number): SVGGElement {
   return group
 }
 
+function sliceShadow(column: number): SVGGElement {
+  const projection = document.createElementNS(svgNamespace, 'g')
+  const x = (column + 0.5) * sliceWidth + depthX / 2 - plateFrontX
+  const y = rowY + cakeHeight + (column + 0.5) * sliceRise + depthY / 2 - plateFrontY
+  projection.setAttribute('transform', `matrix(1 ${rowSlope} ${depthX / sliceWidth} ${depthY / sliceWidth} ${x} ${y})`)
+
+  const shadow = document.createElementNS(svgNamespace, 'ellipse')
+  shadow.classList.add('cake-slice-shadow')
+  shadow.setAttribute('rx', '33')
+  shadow.setAttribute('ry', '29')
+  projection.append(shadow)
+  return projection
+}
+
 function crumbCluster(column: number): SVGGElement {
   const crumbs = document.createElementNS(svgNamespace, 'g')
   // Alternate the scatter slightly between adjacent portions without rerolling on each render.
@@ -122,6 +136,7 @@ export const donauwelle = {
     const plateWidth = plateColumns * sliceWidth + 2 * plateOverhang
     const plateRise = plateWidth * rowSlope
     const tray = plate(plateWidth, plateRise)
+    if (lifted) tray.append(sliceShadow(lifted.sliceIndex))
     for (const slot of served) tray.append(crumbCluster(slot))
 
     const width = plateWidth + plateDepthX + 2 * padding
