@@ -19,11 +19,16 @@ function sliceFaceCounts(): number[] {
   return Array.from(document.querySelectorAll('#cake [data-entry-id]'), (slice) => slice.querySelectorAll('image').length)
 }
 
-beforeEach(async () => {
+async function loadApp(): Promise<void> {
   const parsedPage = new DOMParser().parseFromString(page, 'text/html')
   document.body.replaceChildren(parsedPage.querySelector('main')!)
   vi.resetModules()
   await import('./main')
+}
+
+beforeEach(async () => {
+  localStorage.clear()
+  await loadApp()
 })
 
 afterEach(() => {
@@ -161,5 +166,40 @@ describe('Cake Randomizer', () => {
     expect(listedNames('#to-pick')).toEqual([])
     expect(element('#status').innerText).toBe('Removed Charlie. Add at least one name to start.')
     expect(document.activeElement).toBe(element('#new-names'))
+  })
+
+  it('restores edited names and their IDs without restoring the previous round', async () => {
+    const storageKey = 'cake-randomizer:names'
+    const sliceIds = () => Array.from(document.querySelectorAll('#cake [data-entry-id]'),
+      (slice) => slice.getAttribute('data-entry-id'))
+    addNames('Alice, Alice, Bob, Charlie')
+    const [firstAliceId, secondAliceId, bobId] = sliceIds()
+    expect(firstAliceId).not.toBe(secondAliceId)
+
+    const edit = element<HTMLInputElement>('#names li:nth-child(3) input')
+    edit.value = 'Dana'
+    edit.dispatchEvent(new Event('input'))
+    element<HTMLButtonElement>('#names li:last-child button').click()
+
+    const savedNames = localStorage.getItem(storageKey)!
+    expect(JSON.parse(savedNames)).toEqual([
+      { id: firstAliceId, name: 'Alice' },
+      { id: secondAliceId, name: 'Alice' },
+      { id: bobId, name: 'Dana' },
+    ])
+
+    element<HTMLButtonElement>('#draw').click()
+    element<HTMLButtonElement>('#reset').click()
+    element<HTMLButtonElement>('#draw').click()
+    expect(listedNames('#picked')).toHaveLength(1)
+    expect(localStorage.getItem(storageKey)).toBe(savedNames)
+
+    await loadApp()
+
+    expect(Array.from(document.querySelectorAll<HTMLInputElement>('#names input'), (input) => input.value))
+      .toEqual(['Alice', 'Alice', 'Dana'])
+    expect(listedNames('#to-pick')).toEqual(['Alice', 'Alice', 'Dana'])
+    expect(listedNames('#picked')).toEqual([])
+    expect(sliceIds()).toEqual([firstAliceId, secondAliceId, bobId])
   })
 })

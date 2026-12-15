@@ -1,4 +1,4 @@
-interface NameEntry {
+export interface NameEntry {
   readonly id: string
   name: string
 }
@@ -32,6 +32,14 @@ export class RandomizerModel {
   private roundSlots?: Map<string, number>
   private currentPick?: { id: string; sliceIndex: number }
   private readonly servedSlots: number[] = []
+
+  constructor(entries: readonly Readonly<NameEntry>[] = []) {
+    for (const { id, name } of entries) this.entries.set(id, { id, name })
+  }
+
+  getEntries(): Readonly<NameEntry>[] {
+    return Array.from(this.entries.values())
+  }
 
   addEntry(name: string): Readonly<NameEntry> {
     const entry = { id: createId(), name }
