@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 106">
+  <defs>
+    <linearGradient id="rind" x2="0" y2="1">
+      <stop stop-color="#ffbb51" />
+      <stop offset="1" stop-color="#e27c2c" />
+    </linearGradient>
+    <radialGradient id="pulp">
+      <stop stop-color="#ffcb68" />
+      <stop offset="1" stop-color="#f79637" />
+    </radialGradient>
+  </defs>
+  <g transform="translate(80 29) rotate(18)">
+    <path fill="url(#rind)" stroke="#ae612d" stroke-width="2" d="M-66 0H66a66 63 0 0 1-132 0z" />
+    <path fill="url(#pulp)" stroke="#fff0b9" stroke-width="3" d="M-59 4H59a59 52 0 0 1-118 0z" />
+    <path fill="none" stroke="#fff0b9" stroke-linecap="round" stroke-width="2.5" d="M0 5-48 32M0 5-29 49M0 5v50M0 5l29 44M0 5l48 27" />
+    <path fill="none" stroke="#ffe09a" stroke-linecap="round" stroke-width="2" opacity=".75" d="m-47 13 9 3m7 16 6-5m9 16 3-9m25 9-3-9m22-2-6-5m22-14-9 3" />
+  </g>
+</svg>

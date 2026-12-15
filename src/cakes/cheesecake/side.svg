@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 44">
+  <defs>
+    <linearGradient id="pastry" x2="0" y2="1">
+      <stop stop-color="#b16b36" />
+      <stop offset=".23" stop-color="#b66f35" />
+      <stop offset=".65" stop-color="#ce8d49" />
+      <stop offset="1" stop-color="#9c5427" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#pastry)" d="M0 0h64v44H0z" />
+  <path fill="#7d3d20" opacity=".55" d="M0 42c7 0 10-2 17-1 8 2 15 0 23 0s15 2 24 1v2H0z" />
+  <path fill="none" stroke="#783b20" stroke-linecap="round" opacity=".47" d="m5 14 1 2m6 10 2-1m4-15 2 1m5 21 1 2m4-16 2-1m7-7 2 1m4 15 1 2m6-15 2 1m3 19 2-1m1-11 1-1M6 36l2 1m26 0 1 1m12-1 2-1" />
+  <path fill="none" stroke="#f1bd77" stroke-linecap="round" opacity=".57" d="m4 23 2 1m7-6 2-1m1 17 2 1m4-13 2 2m4 4 1-1m6-4 2 1m5 9 2-1m3-13 1 1m4 4 2 1m6 12 1-1" />
+</svg>

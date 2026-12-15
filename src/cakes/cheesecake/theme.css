@@ -1,0 +1,13 @@
+body[data-cake="cheesecake"] {
+  --page-background: linear-gradient(155deg, #163a67, #2c669e 52%, #88bce7);
+  --page-corner-art: url('./background.svg');
+  --page-corner-size: clamp(4rem, 14vw, 11rem);
+  --page-title: #f7fbff;
+  --text: #142f4d;
+  --muted-text: #365471;
+  --surface: #f0f7ff;
+  --list-background: #d4e8fb;
+  --panel-border: #a9c9e7;
+  --control-border: #597c9e;
+  --accent: #24578a;
+}
