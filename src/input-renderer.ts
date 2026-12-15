@@ -18,7 +18,8 @@ export function setupInputRenderer(
     const name = input.value.trim() || i18n.blankName
     const muted = row.hasAttribute('data-muted')
     input.setAttribute('aria-label', i18n.editNameLabel)
-    mute.textContent = muted ? i18n.unmuteButton : i18n.muteButton
+    mute.querySelector('.mute-label')!.textContent = i18n.muteButton
+    mute.querySelector('.unmute-label')!.textContent = i18n.unmuteButton
     mute.setAttribute('aria-label', muted ? i18n.unmuteNameLabel(name) : i18n.muteNameLabel(name))
     remove.textContent = i18n.removeButton
     remove.setAttribute('aria-label', i18n.removeNameLabel(name))
@@ -34,6 +35,12 @@ export function setupInputRenderer(
     const mute = document.createElement('button')
     mute.type = 'button'
     mute.className = 'secondary mute-name'
+    mute.innerHTML = `
+      <span class="mute-icon mute-action" aria-hidden="true">⏸</span>
+      <span class="mute-icon unmute-action" aria-hidden="true">▶</span>
+      <span class="mute-label mute-action"></span>
+      <span class="unmute-label unmute-action"></span>
+    `
     const remove = document.createElement('button')
     remove.type = 'button'
     remove.className = 'secondary remove-name'

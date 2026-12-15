@@ -319,6 +319,29 @@ button {
   cursor: pointer;
 }
 
+.mute-name {
+  display: inline-grid;
+  grid-template-areas: "icon label";
+  grid-template-columns: max-content max-content;
+  justify-content: center;
+  column-gap: 0.25em;
+}
+
+.mute-name .mute-icon {
+  grid-area: icon;
+}
+
+.mute-name :is(.mute-label, .unmute-label) {
+  grid-area: label;
+  text-align: start;
+}
+
+/* Both actions size the same grid cells; only the available action is visible. */
+.name-editor [data-muted] .mute-action,
+.name-editor li:not([data-muted]) .unmute-action {
+  visibility: hidden;
+}
+
 .name-editor li:not([data-muted]) .mute-name {
   --button-color: var(--warning-outline);
   --button-hover-fill: var(--warning);

@@ -425,8 +425,12 @@ describe('Snack Randomizer', () => {
     const input = element<HTMLInputElement>('#names li:first-child input')
     const draw = element<HTMLButtonElement>('#draw')
 
+    expect(firstMute.querySelector('.mute-icon.mute-action')?.textContent).toBe('⏸')
+    expect(firstMute.querySelector('.mute-label')?.textContent).toBe('Mute')
     firstMute.click()
     expect(input.value).toBe('Alice')
+    expect(firstMute.querySelector('.mute-icon.unmute-action')?.textContent).toBe('▶')
+    expect(firstMute.querySelector('.unmute-label')?.textContent).toBe('Unmute')
     expect(firstMute.getAttribute('aria-label')).toBe('Unmute Alice')
     expect(listedNames('#to-pick')).toEqual(['Alice'])
     expect(sliceFaceCounts()).toHaveLength(1)
@@ -452,8 +456,10 @@ describe('Snack Randomizer', () => {
     const restoredMute = element<HTMLButtonElement>('#names li:first-child .mute-name')
     expect(restoredMute.getAttribute('aria-label')).toBe('Unmute Dana')
     element<HTMLButtonElement>('#language-btn').click()
+    expect(restoredMute.querySelector('.unmute-label')?.textContent).toBe('Aktivieren')
     expect(restoredMute.getAttribute('aria-label')).toBe('Dana aktivieren')
     restoredMute.click()
+    expect(restoredMute.querySelector('.mute-label')?.textContent).toBe('Aussetzen')
     expect(listedNames('#to-pick')).toEqual(['Dana', 'Alice'])
   })
 
