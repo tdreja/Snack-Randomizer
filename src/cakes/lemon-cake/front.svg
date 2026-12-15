@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 119.25">
+  <defs>
+    <path id="cut" d="M0 113V62C0 47 7 39 19 32L35 21Q42 17 46 17C55 17 60 24 60 36V72Q60 76 56 79L6 115Q0 119.25 0 113Z" />
+    <path id="sponge" d="M3 109V62C3 49 9 42 21 35L37 24Q42 21 46 21C53 21 57 27 57 37V71Q57 73 54 75L7 110Q3 113 3 109Z" />
+    <linearGradient id="crust" x2="0%" y2="100%">
+      <stop stop-color="#e8ab57" />
+      <stop offset="1" stop-color="#9f541f" />
+    </linearGradient>
+    <linearGradient id="crumb" x1="12%" x2="85%" y2="100%">
+      <stop stop-color="#fff1b2" />
+      <stop offset=".58" stop-color="#f9dc88" />
+      <stop offset="1" stop-color="#e6af55" />
+    </linearGradient>
+    <pattern id="pores" width="19" height="23" patternUnits="userSpaceOnUse">
+      <g fill="#a96525" opacity=".29">
+        <ellipse cx="3" cy="4" rx="1" ry=".7" />
+        <ellipse cx="12" cy="3" rx=".6" ry="1" />
+        <ellipse cx="8" cy="12" rx="1.3" ry=".85" />
+        <ellipse cx="16" cy="15" rx=".75" ry=".6" />
+        <ellipse cx="4" cy="20" rx=".7" ry="1.05" />
+      </g>
+      <path d="M2 5l1 .5m9-1 1 .5m-6 8 1 .5m7 3 1 .5m-5 3 1-.5" fill="none" stroke="#fff4c4" stroke-linecap="round" opacity=".7" />
+    </pattern>
+  </defs>
+  <use href="#cut" fill="url(#crust)" />
+  <use href="#sponge" fill="url(#crumb)" />
+  <use href="#sponge" fill="url(#pores)" />
+  <path d="M0 62C0 47 7 39 19 32L35 21Q42 17 46 17C55 17 60 24 60 36V43C58 41 57 38 57 35C56 26 52 21 46 21Q42 21 37 24L21 35C9 42 3 49 3 62L3 68Q1 67 0 70Z" fill="#fffdf5" />
+</svg>

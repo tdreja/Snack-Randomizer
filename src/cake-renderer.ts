@@ -4,8 +4,9 @@ import { baumkuchen } from './cakes/baumkuchen'
 import { tiramisu } from './cakes/tiramisu'
 import { christstollen } from './cakes/christstollen'
 import { strawberryRoll } from './cakes/strawberry-roll'
+import { lemonCake } from './cakes/lemon-cake'
 
-const cakes = [donauwelle, baumkuchen, tiramisu, christstollen, strawberryRoll]
+const cakes = [donauwelle, baumkuchen, tiramisu, christstollen, strawberryRoll, lemonCake]
 const cakeStorageKey = 'snack-randomizer:cake'
 
 function loadCakeId(): string {

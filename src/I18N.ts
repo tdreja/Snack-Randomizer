@@ -7,6 +7,7 @@ export interface I18N {
   randomizerHeading: string
   snackLabel: string
   strawberryRoll: string
+  lemonCake: string
   drawButton: string
   clearLastPickButton: string
   resetButton: string
@@ -46,6 +47,7 @@ export const English: I18N = {
   randomizerHeading: 'Random picker',
   snackLabel: 'Snack type',
   strawberryRoll: 'Strawberry roll',
+  lemonCake: 'Lemon cake',
   drawButton: 'Randomize',
   clearLastPickButton: 'Complete',
   resetButton: 'Reset round',
@@ -85,6 +87,7 @@ export const German: I18N = {
   randomizerHeading: 'Zufallsgenerator',
   snackLabel: 'Snack Art',
   strawberryRoll: 'Erdbeerrolle',
+  lemonCake: 'Zitronenkuchen',
   drawButton: 'Nächster',
   clearLastPickButton: 'Fertig',
   resetButton: 'Zurücksetzen',

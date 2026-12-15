@@ -1,0 +1,15 @@
+body[data-cake="lemon-cake"] {
+  --page-background: linear-gradient(155deg, #e0f2bb, #bce2a5 52%, #8fc98e);
+  --page-corner-art: url('./background.svg');
+  --page-corner-size: clamp(4rem, 14vw, 11rem);
+  --page-title: #183c36;
+  --text: #183c36;
+  --muted-text: #3d5f59;
+  --surface: #f1faeb;
+  --list-background: #d7eee6;
+  --panel-border: #8ebeb1;
+  --control-border: #548478;
+  --accent: #21675a;
+  --warning: #f3d87c;
+  --warning-outline: #856321;
+}

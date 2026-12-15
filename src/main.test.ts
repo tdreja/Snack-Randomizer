@@ -4,6 +4,8 @@ import page from '../index.html?raw'
 import baumkuchenFront from './cakes/baumkuchen/front.svg?inline'
 import baumkuchenSide from './cakes/baumkuchen/side.svg?inline'
 import baumkuchenTop from './cakes/baumkuchen/top.svg?inline'
+import lemonCakeFront from './cakes/lemon-cake/front.svg?inline'
+import lemonCakeSide from './cakes/lemon-cake/side.svg?inline'
 import strawberryRollFront from './cakes/strawberry-roll/front.svg?inline'
 import strawberryRollSide from './cakes/strawberry-roll/side.svg?inline'
 
@@ -201,6 +203,29 @@ describe('Snack Randomizer', () => {
     await loadApp()
     expect(element<HTMLSelectElement>('#cake-select').selectedOptions[0].textContent).toBe('Erdbeerrolle')
     expect(document.body.dataset.cake).toBe('strawberry-roll')
+  })
+
+  it('localizes Lemon cake and renders its wrapped shell and exposed sponge', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.99)
+    addNames('Alice, Bob')
+
+    const chooser = element<HTMLSelectElement>('#cake-select')
+    chooser.value = 'lemon-cake'
+    chooser.dispatchEvent(new Event('change'))
+
+    expect(chooser.selectedOptions[0].textContent).toBe('Lemon cake')
+    expect(document.body.dataset.cake).toBe('lemon-cake')
+    expect(sliceFaceCounts()).toEqual([1, 2])
+    expect(document.querySelector('#cake [data-entry-id]:last-child image:last-child')?.getAttribute('href'))
+      .toBe(lemonCakeFront)
+
+    element<HTMLButtonElement>('#draw').click()
+    expect(Array.from(document.querySelectorAll('#cake .cake-slice-hovering image'), (image) => image.getAttribute('href')))
+      .toEqual([lemonCakeSide, lemonCakeFront])
+
+    element<HTMLButtonElement>('#language-btn').click()
+    expect(chooser.selectedOptions[0].textContent).toBe('Zitronenkuchen')
+    expect(chooser.value).toBe('lemon-cake')
   })
 
   it('restores the saved cake on reload and falls back when it is unknown', async () => {

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 119.25">
+  <defs>
+    <!-- Sweep the crown and base of the cut profile along one 64-unit slice. -->
+    <path id="loaf" d="M0 113V62C0 47 7 39 19 32L35 21Q42 17 46 17H110C119 17 124 24 124 36V72Q124 76 120 79L70 115Q64 119.25 58 119.25H6Q0 119.25 0 113Z" />
+    <clipPath id="shell"><use href="#loaf" /></clipPath>
+    <linearGradient id="crust" x2="0%" y2="100%">
+      <stop stop-color="#de9b48" />
+      <stop offset=".75" stop-color="#bf782f" />
+      <stop offset="1" stop-color="#8d491d" />
+    </linearGradient>
+    <linearGradient id="glaze" x2="0%" y2="100%">
+      <stop stop-color="#f5f6ef" />
+      <stop offset=".24" stop-color="#fffefa" />
+      <stop offset=".5" stop-color="#fffdf4" />
+      <stop offset=".78" stop-color="#ecebe2" />
+      <stop offset="1" stop-color="#f9f7f0" />
+    </linearGradient>
+    <pattern id="baked" width="18" height="11" patternUnits="userSpaceOnUse">
+      <path d="M2 2h1m8 1h1m4 5h1M5 8h1" stroke="#f1ac5c" stroke-linecap="round" opacity=".5" />
+      <path d="M5 4h1m7 1h1M1 9h1m7 1h1" stroke="#743a19" stroke-linecap="round" opacity=".45" />
+    </pattern>
+  </defs>
+  <g clip-path="url(#shell)">
+    <path fill="url(#crust)" d="M0 0H124V119.25H0Z" />
+    <path fill="url(#baked)" d="M0 0H124V119.25H0Z" />
+    <!-- Match the glaze edge at x=0 and x=64, where adjacent shells overlap. -->
+    <path d="M0 0H124V68C115 69 105 74 97 82C86 90 74 98 64 98C56 98 56 105 50 105C45 105 45 97 38 97C31 97 29 101 24 101C20 101 18 98 14 98C10 98 9 104 5 103C2 103 4 98 0 98Z" fill="url(#glaze)" />
+    <path d="M10 56C19 42 35 36 49 35H113" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6" />
+    <path d="M22 48l3-1m6-6 2 1m11-7 3-1m9 8 2-1m9-9 3 1m11 5 3-1m8-5 2 1m11-2 2 1" fill="none" stroke="#e9bb47" stroke-width="1.5" stroke-linecap="round" opacity=".8" />
+  </g>
+</svg>
