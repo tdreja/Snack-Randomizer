@@ -24,7 +24,11 @@ function loadNames(): NameEntry[] {
       if (!entry || typeof entry !== 'object' || !('id' in entry) || !('name' in entry)) continue
 
       const { id, name } = entry
-      if (typeof id === 'string' && id && typeof name === 'string' && !names.has(id)) names.set(id, { id, name })
+      if (typeof id !== 'string' || !id || typeof name !== 'string' || names.has(id)) continue
+
+      const savedName: NameEntry = { id, name }
+      if ('muted' in entry && entry.muted === true) savedName.muted = true
+      names.set(id, savedName)
     }
     return Array.from(names.values())
   } catch {

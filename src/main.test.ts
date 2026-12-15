@@ -69,7 +69,7 @@ describe('Snack Randomizer', () => {
     expect(input.value).toBe('Bob')
     expect(input.placeholder).toBe('Namen eingeben')
     expect(element('#names input').getAttribute('aria-label')).toBe('Namen bearbeiten')
-    expect(element('#names button').getAttribute('aria-label')).toBe('Alice löschen')
+    expect(element('#names .remove-name').getAttribute('aria-label')).toBe('Alice löschen')
     expect(switchLanguage.lang).toBe('en')
     expect(switchLanguage.querySelector('span')?.textContent).toBe('to English')
     expect(switchLanguage.querySelector('img')!.src).not.toBe(germanFlag)
@@ -211,7 +211,7 @@ describe('Snack Randomizer', () => {
     expect(document.documentElement.lang).toBe('de')
     expect(element<HTMLSelectElement>('#cake-select').value).toBe('tiramisu')
 
-    element<HTMLButtonElement>('#names button').click()
+    element<HTMLButtonElement>('#names .remove-name').click()
     await loadApp()
 
     expect(listedNames('#to-pick')).toEqual([])
@@ -353,7 +353,7 @@ describe('Snack Randomizer', () => {
   it('updates eligibility when a name is edited and removes it when requested', () => {
     addNames('Alice')
     const edit = element<HTMLInputElement>('#names input')
-    const remove = element<HTMLButtonElement>('#names button')
+    const remove = element<HTMLButtonElement>('#names .remove-name')
 
     edit.value = '  '
     edit.dispatchEvent(new Event('input'))
@@ -372,6 +372,67 @@ describe('Snack Randomizer', () => {
     expect(document.activeElement).toBe(element('#new-names'))
   })
 
+  it('keeps muted names editable and excluded across round resets and reloads', async () => {
+    addNames('Alice, Alice')
+    const firstMute = element<HTMLButtonElement>('#names li:first-child .mute-name')
+    const secondMute = element<HTMLButtonElement>('#names li:last-child .mute-name')
+    const input = element<HTMLInputElement>('#names li:first-child input')
+    const draw = element<HTMLButtonElement>('#draw')
+
+    firstMute.click()
+    expect(input.value).toBe('Alice')
+    expect(firstMute.getAttribute('aria-label')).toBe('Unmute Alice')
+    expect(listedNames('#to-pick')).toEqual(['Alice'])
+    expect(sliceFaceCounts()).toHaveLength(1)
+
+    input.value = 'Dana'
+    input.dispatchEvent(new Event('input'))
+    expect(firstMute.getAttribute('aria-label')).toBe('Unmute Dana')
+    secondMute.click()
+    expect(draw.disabled).toBe(true)
+    expect(element('#status').innerText).toBe('No names eligible to pick.')
+    expect(sliceFaceCounts()).toHaveLength(0)
+
+    secondMute.click()
+    draw.click()
+    expect(listedNames('#picked')).toEqual(['Alice'])
+    element<HTMLButtonElement>('#reset').click()
+    expect(listedNames('#to-pick')).toEqual(['Alice'])
+
+    await loadApp()
+
+    expect(element<HTMLInputElement>('#names li:first-child input').value).toBe('Dana')
+    expect(listedNames('#to-pick')).toEqual(['Alice'])
+    const restoredMute = element<HTMLButtonElement>('#names li:first-child .mute-name')
+    expect(restoredMute.getAttribute('aria-label')).toBe('Unmute Dana')
+    element<HTMLButtonElement>('#language-btn').click()
+    expect(restoredMute.getAttribute('aria-label')).toBe('Dana aktivieren')
+    restoredMute.click()
+    expect(listedNames('#to-pick')).toEqual(['Dana', 'Alice'])
+  })
+
+  it('rebuilds the remaining cake when muting mid-round and keeps picked names', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    addNames('Alice, Bob, Charlie')
+    const draw = element<HTMLButtonElement>('#draw')
+    draw.click()
+    const getViewBox = () => element('#cake svg').getAttribute('viewBox')
+    const previousViewBox = getViewBox()
+
+    element<HTMLButtonElement>('#names li:first-child .mute-name').click()
+    element<HTMLButtonElement>('#names li:nth-child(2) .mute-name').click()
+
+    expect(getViewBox()).not.toBe(previousViewBox)
+    expect(sliceFaceCounts()).toHaveLength(2)
+    expect(listedNames('#to-pick')).toEqual(['Charlie'])
+    expect(listedNames('#picked')).toEqual(['Alice'])
+    expect(element('#status').innerText).toBe('Alice')
+
+    draw.click()
+    expect(listedNames('#picked')).toEqual(['Alice', 'Charlie'])
+    expect(listedNames('#to-pick')).toEqual([])
+  })
+
   it('restores edited names and their IDs without restoring the previous round', async () => {
     const storageKey = 'snack-randomizer:names'
     const sliceIds = () => Array.from(document.querySelectorAll('#cake [data-entry-id]'),
@@ -383,7 +444,7 @@ describe('Snack Randomizer', () => {
     const edit = element<HTMLInputElement>('#names li:nth-child(3) input')
     edit.value = 'Dana'
     edit.dispatchEvent(new Event('input'))
-    element<HTMLButtonElement>('#names li:last-child button').click()
+    element<HTMLButtonElement>('#names li:last-child .remove-name').click()
 
     const savedNames = localStorage.getItem(storageKey)!
     expect(JSON.parse(savedNames)).toEqual([

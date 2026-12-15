@@ -19,6 +19,10 @@ export interface I18N {
   editNameLabel: string
   blankName: string
   blankPick: string
+  muteButton: string
+  muteNameLabel: (name: string) => string
+  unmuteButton: string
+  unmuteNameLabel: (name: string) => string
   removeButton: string
   removeNameLabel: (name: string) => string
   removedName: (name: string) => string
@@ -30,6 +34,7 @@ export interface I18N {
   addedNames: (count: number) => string
   namesLeft: (count: number) => string
   roundFinished: string
+  noEligibleNames: string
   noNames: string
   pickerReset: string
 }
@@ -53,6 +58,10 @@ export const English: I18N = {
   editNameLabel: 'Edit name',
   blankName: 'blank name',
   blankPick: '(Blank name)',
+  muteButton: 'Mute',
+  muteNameLabel: (name) => `Mute ${name}`,
+  unmuteButton: 'Unmute',
+  unmuteNameLabel: (name) => `Unmute ${name}`,
   removeButton: 'Delete',
   removeNameLabel: (name) => `Delete ${name}`,
   removedName: (name) => `Removed ${name}.`,
@@ -64,6 +73,7 @@ export const English: I18N = {
   addedNames: (count) => `Added ${count} ${count === 1 ? 'name' : 'names'}.`,
   namesLeft: (count) => `${count} ${count === 1 ? 'name' : 'names'} left to pick.`,
   roundFinished: 'No names left to pick. Add names or reset the picker.',
+  noEligibleNames: 'No names eligible to pick.',
   noNames: 'No names yet',
   pickerReset: 'Picker reset.',
 }
@@ -87,6 +97,10 @@ export const German: I18N = {
   editNameLabel: 'Namen bearbeiten',
   blankName: 'leerer Name',
   blankPick: '(Leerer Name)',
+  muteButton: 'Aussetzen',
+  muteNameLabel: (name) => `${name} aussetzen`,
+  unmuteButton: 'Aktivieren',
+  unmuteNameLabel: (name) => `${name} aktivieren`,
   removeButton: 'Löschen',
   removeNameLabel: (name) => `${name} löschen`,
   removedName: (name) => `${name} entfernt.`,
@@ -98,6 +112,7 @@ export const German: I18N = {
   addedNames: (count) => `${count} ${count === 1 ? 'Name' : 'Namen'} hinzugefügt.`,
   namesLeft: (count) => `Noch ${count} ${count === 1 ? 'Name' : 'Namen'} auf der Warteliste.`,
   roundFinished: 'Alle Namen wurden gezogen. Füge Namen hinzu oder setze die Auslosung zurück.',
+  noEligibleNames: 'Keine Namen für die Auslosung verfügbar.',
   noNames: 'Noch keine Namen',
   pickerReset: 'Auslosung zurückgesetzt.',
 }

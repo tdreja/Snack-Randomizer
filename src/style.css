@@ -277,6 +277,10 @@ section {
   margin: 0;
 }
 
+.name-editor [data-muted] input {
+  color: var(--muted-text);
+}
+
 label {
   font-weight: 600;
 }

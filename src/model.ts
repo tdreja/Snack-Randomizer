@@ -1,6 +1,7 @@
 export interface NameEntry {
   readonly id: string
   name: string
+  muted?: boolean
 }
 
 interface CurrentPick {
@@ -17,6 +18,13 @@ export interface CakeLayout {
 
 const minSlicesPerCake = 3
 const maxSlicesPerCake = 10
+
+function getPlateColumns(remaining: number): number {
+  // When another cake is needed, leave at least three slices for it.
+  return remaining <= maxSlicesPerCake
+    ? remaining
+    : Math.min(maxSlicesPerCake, remaining - minSlicesPerCake)
+}
 
 function createId(): string {
   if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
@@ -37,7 +45,7 @@ export class RandomizerModel {
   private readonly servedSlots: number[] = []
 
   constructor(entries: readonly Readonly<NameEntry>[] = []) {
-    for (const { id, name } of entries) this.entries.set(id, { id, name })
+    for (const entry of entries) this.entries.set(entry.id, { ...entry })
   }
 
   getEntries(): Readonly<NameEntry>[] {
@@ -59,9 +67,35 @@ export class RandomizerModel {
     this.reserveSlice(entry)
   }
 
+  setMuted(id: string, muted: boolean): void {
+    const entry = this.entries.get(id)
+    if (!entry || Boolean(entry.muted) === muted) return
+
+    if (muted) entry.muted = true
+    else delete entry.muted
+
+    this.rebuildRemainingSlots()
+  }
+
+  private rebuildRemainingSlots(): void {
+    if (!this.roundSlots) return
+
+    const sliceIds = this.getEligibleEntries().map(({ id }) => id)
+    const currentPick = this.currentPick
+    if (currentPick) {
+      currentPick.sliceIndex = getPlateColumns(sliceIds.length + 1) - 1
+      sliceIds.splice(currentPick.sliceIndex, 0, currentPick.id)
+    }
+
+    this.roundSlots = new Map(sliceIds.map((id, index) => [id, index]))
+    this.servedSlots.length = 0
+  }
+
   private reserveSlice(entry: NameEntry): void {
     const slots = this.roundSlots
-    if (slots && entry.name.trim() && !slots.has(entry.id)) slots.set(entry.id, slots.size)
+    if (slots && !entry.muted && entry.name.trim() && !this.pickedIds.has(entry.id) && !slots.has(entry.id)) {
+      slots.set(entry.id, slots.size)
+    }
   }
 
   removeEntry(id: string): void {
@@ -71,7 +105,8 @@ export class RandomizerModel {
   }
 
   getEligibleEntries(): Readonly<NameEntry>[] {
-    return Array.from(this.entries.values()).filter((entry) => entry.name.trim() && !this.pickedIds.has(entry.id))
+    return Array.from(this.entries.values()).filter((entry) =>
+      !entry.muted && entry.name.trim() && !this.pickedIds.has(entry.id))
   }
 
   getPickedEntries(): Readonly<NameEntry>[] {
@@ -97,11 +132,7 @@ export class RandomizerModel {
     const cakes: CakeLayout[] = []
 
     for (let start = 0; start < totalSlots;) {
-      const remaining = totalSlots - start
-      // When another cake is needed, leave at least three slices for it.
-      const plateColumns = remaining <= maxSlicesPerCake
-        ? remaining
-        : Math.min(maxSlicesPerCake, remaining - minSlicesPerCake)
+      const plateColumns = getPlateColumns(totalSlots - start)
       const cake: CakeLayout = { plateColumns, resting: [], served: [] }
 
       for (let slot = 0; slot < plateColumns; slot++) {

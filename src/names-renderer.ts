@@ -46,9 +46,11 @@ export function setupNamesRenderer(
 
     const summary = eligible.length > 0
       ? i18n.namesLeft(eligible.length)
-      : picked.length > 0
-        ? i18n.roundFinished
-        : i18n.noNames
+      : model.getEntries().some(({ name, muted }) => muted && name.trim())
+        ? i18n.noEligibleNames
+        : picked.length > 0
+          ? i18n.roundFinished
+          : i18n.noNames
     const announcement = currentPick ? nameLabel(currentPick.entry, i18n) : [message, summary].filter(Boolean).join(' ')
     status.toggleAttribute('data-picked', currentPick !== undefined)
     if (status.innerText !== announcement) status.innerText = announcement

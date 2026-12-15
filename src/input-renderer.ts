@@ -11,28 +11,48 @@ export function setupInputRenderer(
   const nameList = document.querySelector<HTMLUListElement>('#names')!
   const addForm = document.querySelector<HTMLFormElement>('#add-names')!
 
-  function localizeRow(input: HTMLInputElement, remove: HTMLButtonElement, i18n: I18N): void {
+  function localizeRow(row: Element, i18n: I18N): void {
+    const input = row.querySelector('input')!
+    const mute = row.querySelector('.mute-name')!
+    const remove = row.querySelector('.remove-name')!
+    const name = input.value.trim() || i18n.blankName
+    const muted = row.hasAttribute('data-muted')
     input.setAttribute('aria-label', i18n.editNameLabel)
+    mute.textContent = muted ? i18n.unmuteButton : i18n.muteButton
+    mute.setAttribute('aria-label', muted ? i18n.unmuteNameLabel(name) : i18n.muteNameLabel(name))
     remove.textContent = i18n.removeButton
-    remove.setAttribute('aria-label', i18n.removeNameLabel(input.value.trim() || i18n.blankName))
+    remove.setAttribute('aria-label', i18n.removeNameLabel(name))
   }
 
   function appendEntry(entry: Readonly<NameEntry>): void {
     const row = document.createElement('li')
     row.className = 'input-row'
+    row.toggleAttribute('data-muted', entry.muted === true)
     const input = document.createElement('input')
     input.type = 'text'
     input.value = entry.name
+    const mute = document.createElement('button')
+    mute.type = 'button'
+    mute.className = 'secondary mute-name'
     const remove = document.createElement('button')
     remove.type = 'button'
-    remove.className = 'secondary'
-    localizeRow(input, remove, text())
+    remove.className = 'secondary remove-name'
+    row.append(input, mute, remove)
+    localizeRow(row, text())
 
     input.addEventListener('input', () => {
       model.renameEntry(entry.id, input.value)
       saveNames()
-      const i18n = text()
-      remove.setAttribute('aria-label', i18n.removeNameLabel(entry.name.trim() || i18n.blankName))
+      localizeRow(row, text())
+      renderNames()
+    })
+
+    mute.addEventListener('click', () => {
+      const muted = !entry.muted
+      model.setMuted(entry.id, muted)
+      row.toggleAttribute('data-muted', muted)
+      saveNames()
+      localizeRow(row, text())
       renderNames()
     })
 
@@ -47,7 +67,6 @@ export function setupInputRenderer(
       nextInput.focus()
     })
 
-    row.append(input, remove)
     nameList.append(row)
   }
 
@@ -72,7 +91,7 @@ export function setupInputRenderer(
     newNames.placeholder = i18n.newNamesPlaceholder
     nameList.setAttribute('aria-label', i18n.editableNamesLabel)
     for (const row of nameList.children) {
-      localizeRow(row.querySelector('input')!, row.querySelector('button')!, i18n)
+      localizeRow(row, i18n)
     }
   }
 }
