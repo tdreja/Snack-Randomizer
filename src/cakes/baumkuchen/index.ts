@@ -8,7 +8,7 @@ import './theme.css'
 export const baumkuchen = {
   id: 'baumkuchen',
   label: 'Baumkuchen',
-  render(scene: SVGSVGElement, layout: CakeLayout): void {
-    renderSlices(scene, layout, { top, side, front })
+  render(scene: SVGSVGElement, layout: CakeLayout, frameColumns: number): void {
+    renderSlices(scene, layout, { top, side, front }, frameColumns)
   },
 }

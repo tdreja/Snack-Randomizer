@@ -16,7 +16,7 @@ function loadCakeId(): string {
 
 export function setupCakeRenderer(model: RandomizerModel): (eligible: readonly { id: string }[]) => void {
   const chooser = document.querySelector<HTMLSelectElement>('#cake-select')!
-  const scene = document.querySelector<SVGSVGElement>('#cake')!
+  const display = document.querySelector<HTMLDivElement>('#cake')!
 
   for (const cake of cakes) {
     const option = document.createElement('option')
@@ -29,7 +29,20 @@ export function setupCakeRenderer(model: RandomizerModel): (eligible: readonly {
   function renderCake(eligible: readonly { id: string }[]): void {
     const cake = cakes.find(({ id }) => id === chooser.value) ?? donauwelle
     document.body.dataset.cake = cake.id
-    cake.render(scene, model.getCakeLayout(eligible))
+    const layouts = model.getCakeLayouts(eligible)
+    const layout = layouts.find(({ lifted }) => lifted)
+      ?? layouts.find(({ resting }) => resting.length > 0)
+      ?? layouts.findLast(({ served }) => served.length > 0)
+    if (!layout) {
+      display.replaceChildren()
+      return
+    }
+
+    const frameColumns = layouts.reduce((largest, { plateColumns }) => Math.max(largest, plateColumns), 0)
+    const scene = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    scene.setAttribute('focusable', 'false')
+    cake.render(scene, layout, frameColumns)
+    display.replaceChildren(scene)
   }
 
   chooser.addEventListener('change', () => {

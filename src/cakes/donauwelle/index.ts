@@ -8,7 +8,7 @@ import './theme.css'
 export const donauwelle = {
   id: 'donauwelle',
   label: 'Donauwelle',
-  render(scene: SVGSVGElement, layout: CakeLayout): void {
-    renderSlices(scene, layout, { top, side, front })
+  render(scene: SVGSVGElement, layout: CakeLayout, frameColumns: number): void {
+    renderSlices(scene, layout, { top, side, front }, frameColumns)
   },
 }

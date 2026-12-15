@@ -11,9 +11,11 @@ interface CurrentPick {
 export interface CakeLayout {
   plateColumns: number
   resting: { id: string; slot: number }[]
-  served: readonly number[]
+  served: number[]
   lifted?: CurrentPick
 }
+
+const maxSlicesPerCake = 10
 
 function createId(): string {
   if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
@@ -86,15 +88,31 @@ export class RandomizerModel {
     return this.servedSlots.length
   }
 
-  getCakeLayout(eligible: readonly { id: string }[]): CakeLayout {
-    const resting = eligible.map(({ id }, index) => ({ id, slot: this.roundSlots?.get(id) ?? index }))
-    resting.sort((a, b) => a.slot - b.slot)
-    return {
-      plateColumns: this.roundSlots?.size ?? eligible.length,
-      resting,
-      served: this.servedSlots,
-      lifted: this.getCurrentPick(),
+  getCakeLayouts(eligible: readonly { id: string }[]): CakeLayout[] {
+    const totalSlots = this.roundSlots?.size ?? eligible.length
+    const restingBySlot = new Map(eligible.map(({ id }, index) => [this.roundSlots?.get(id) ?? index, id]))
+    const servedSlots = new Set(this.servedSlots)
+    const lifted = this.getCurrentPick()
+    const cakes: CakeLayout[] = []
+
+    for (let start = 0; start < totalSlots;) {
+      const remaining = totalSlots - start
+      // Leave two slices for the last cake when filling this one would leave only one.
+      const plateColumns = remaining === maxSlicesPerCake + 1 ? maxSlicesPerCake - 1 : Math.min(remaining, maxSlicesPerCake)
+      const cake: CakeLayout = { plateColumns, resting: [], served: [] }
+
+      for (let slot = 0; slot < plateColumns; slot++) {
+        const roundSlot = start + slot
+        const id = restingBySlot.get(roundSlot)
+        if (id !== undefined) cake.resting.push({ id, slot })
+        if (servedSlots.has(roundSlot)) cake.served.push(slot)
+        if (lifted?.sliceIndex === roundSlot) cake.lifted = { entry: lifted.entry, sliceIndex: slot }
+      }
+
+      cakes.push(cake)
+      start += plateColumns
     }
+    return cakes
   }
 
   private serveCurrentSlice(): void {
@@ -111,13 +129,13 @@ export class RandomizerModel {
 
     const slots = this.roundSlots ??= new Map(eligible.map(({ id }, index) => [id, index]))
     const entry = eligible[Math.floor(Math.random() * eligible.length)]
-    const rightmost = eligible.reduce((right, candidate) =>
-      slots.get(candidate.id)! > slots.get(right.id)! ? candidate : right)
-    const sliceIndex = slots.get(rightmost.id)!
+    const firstCake = this.getCakeLayouts(eligible).find(({ resting }) => resting.length > 0)!
+    const rightmostId = firstCake.resting.at(-1)!.id
+    const sliceIndex = slots.get(rightmostId)!
 
-    // Keep every other piece resting where it is while serving the rightmost one.
-    if (entry !== rightmost) {
-      slots.set(rightmost.id, slots.get(entry.id)!)
+    // Draw from all eligible names, but always lift the rightmost slice of the first remaining cake.
+    if (entry.id !== rightmostId) {
+      slots.set(rightmostId, slots.get(entry.id)!)
       slots.set(entry.id, sliceIndex)
     }
     this.pickedIds.add(entry.id)

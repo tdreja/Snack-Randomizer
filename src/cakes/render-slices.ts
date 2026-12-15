@@ -10,11 +10,11 @@ const svgNamespace = 'http://www.w3.org/2000/svg'
 const sliceWidth = 64
 const sliceRise = 12
 const rowSlope = sliceRise / sliceWidth
-const depthX = 34
-const depthY = -27
-const cakeHeight = 44
-const rowY = 124
-const liftHeight = 84
+const depthX = 60
+const depthY = -32
+const cakeHeight = 76
+const rowY = 148
+const liftHeight = 96
 const padding = 8
 const plateOverhang = 16
 const plateDepthOverhang = 0.375
@@ -29,6 +29,7 @@ function face(source: string, height: number, transform: string): SVGImageElemen
   image.setAttribute('href', source)
   image.setAttribute('width', String(sliceWidth))
   image.setAttribute('height', String(height))
+  image.setAttribute('preserveAspectRatio', 'none')
   image.setAttribute('transform', transform)
   return image
 }
@@ -123,12 +124,8 @@ export function renderSlices(
   scene: SVGSVGElement,
   { plateColumns, resting, served, lifted }: CakeLayout,
   faces: SliceFaces,
+  frameColumns: number,
 ): void {
-  if (plateColumns === 0) {
-    scene.replaceChildren()
-    return
-  }
-
   const restingSlots = new Set(resting.map(({ slot }) => slot))
   const slices = resting.map(({ id, slot }) => slice(faces, id, slot, !restingSlots.has(slot + 1)))
   if (lifted) slices.push(slice(faces, lifted.entry.id, lifted.sliceIndex, true, true))
@@ -139,8 +136,10 @@ export function renderSlices(
   if (lifted) tray.append(sliceShadow(lifted.sliceIndex))
   for (const slot of served) tray.append(crumbCluster(slot))
 
-  const width = plateWidth + plateDepthX + 2 * padding
+  // Use the same horizontal scale for every cake, and center the shorter ones.
+  const extraWidth = (frameColumns - plateColumns) * sliceWidth
+  const width = plateWidth + extraWidth + plateDepthX + 2 * padding
   const height = plateFrontY + plateRise + plateThickness + padding
-  scene.setAttribute('viewBox', `${plateFrontX - padding} 0 ${width} ${height}`)
+  scene.setAttribute('viewBox', `${plateFrontX - padding - extraWidth / 2} 0 ${width} ${height}`)
   scene.replaceChildren(tray, ...slices)
 }

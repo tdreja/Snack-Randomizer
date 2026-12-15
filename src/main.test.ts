@@ -161,7 +161,7 @@ describe('Cake Randomizer', () => {
     const [aliceSlice, bobSlice] = Array.from(document.querySelectorAll('#cake [data-entry-id]'), (slice) =>
       slice.getAttribute('data-entry-id'))
     const cake = document.querySelector('#cake')!
-    const plateViewBox = cake.getAttribute('viewBox')
+    const plateViewBox = cake.querySelector('svg')!.getAttribute('viewBox')
     expect(cake.querySelector('.cake-plate')).not.toBeNull()
     expect(cake.querySelectorAll('.cake-crumbs')).toHaveLength(0)
 
@@ -192,7 +192,7 @@ describe('Cake Randomizer', () => {
     expect(sliceFaceCounts()).toEqual([])
     expect(cake.querySelector('.cake-plate')).not.toBeNull()
     expect(cake.querySelectorAll('.cake-crumbs')).toHaveLength(2)
-    expect(cake.getAttribute('viewBox')).toBe(plateViewBox)
+    expect(cake.querySelector('svg')!.getAttribute('viewBox')).toBe(plateViewBox)
     expect(listedNames('#picked')).toEqual(['Bob', 'Alice'])
     expect(document.activeElement).toBe(reset)
 
@@ -237,6 +237,38 @@ describe('Cake Randomizer', () => {
 
     expect(listedNames('#picked')).toEqual(['Bob', 'Charlie', 'Alice'])
     expect(column(cake.querySelector('.cake-slice-hovering')!.parentElement!)).toBe(column(alice))
+  })
+
+  it('reveals the next cake only after the last lifted slice of the first cake is served', () => {
+    vi.spyOn(Math, 'random').mockReturnValueOnce(0.99).mockReturnValue(0)
+    addNames(Array.from({ length: 11 }, (_, index) => `Name ${index + 1}`).join(', '))
+    const draw = element<HTMLButtonElement>('#draw')
+    const display = document.querySelector('#cake')!
+
+    expect(display.children).toHaveLength(1)
+    expect(sliceFaceCounts()).toHaveLength(9)
+
+    draw.click()
+    expect(listedNames('#picked')).toEqual(['Name 11'])
+    expect(display.querySelector('.cake-slice-hovering')).not.toBeNull()
+
+    for (let pick = 2; pick <= 9; pick++) {
+      draw.click()
+      expect(display.children).toHaveLength(1)
+      expect(sliceFaceCounts()).toHaveLength(10 - pick)
+      expect(display.querySelectorAll('.cake-crumbs')).toHaveLength(pick - 1)
+    }
+
+    draw.click()
+    expect(display.children).toHaveLength(1)
+    expect(sliceFaceCounts()).toEqual([3, 3])
+    expect(display.querySelector('.cake-slice-hovering')).not.toBeNull()
+    expect(display.querySelector('.cake-crumbs')).toBeNull()
+
+    element<HTMLButtonElement>('#reset').click()
+    expect(display.children).toHaveLength(1)
+    expect(sliceFaceCounts()).toHaveLength(9)
+    expect(display.querySelector('.cake-crumbs')).toBeNull()
   })
 
   it('updates eligibility when a name is edited and removes it when requested', () => {

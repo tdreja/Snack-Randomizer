@@ -139,14 +139,18 @@ section {
 }
 
 #cake {
-  display: block;
-  width: 100%;
-  height: clamp(11rem, 38.5vw, 18rem);
   margin-bottom: 0.75rem;
 }
 
 #cake:empty {
   display: none;
+}
+
+#cake > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: clamp(12rem, 52vw, 23rem);
 }
 
 .cake-slice-shadow {
