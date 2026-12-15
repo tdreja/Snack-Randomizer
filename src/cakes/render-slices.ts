@@ -1,10 +1,8 @@
 import type { CakeLayout } from '../model'
 
-interface SliceFaces {
-  top: string
-  side: string
-  front: string
-}
+type SliceFaces = { front: string } & (
+  { top: string; side: string } | { shell: string }
+)
 
 const svgNamespace = 'http://www.w3.org/2000/svg'
 const sliceWidth = 64
@@ -24,17 +22,17 @@ const plateThickness = 6
 const plateFrontX = -plateOverhang - depthX * plateDepthOverhang
 const plateFrontY = rowY + cakeHeight - plateOverhang * rowSlope - depthY * plateDepthOverhang
 
-function face(source: string, height: number, transform: string): SVGImageElement {
+function face(source: string, width: number, height: number, transform: string): SVGImageElement {
   const image = document.createElementNS(svgNamespace, 'image')
   image.setAttribute('href', source)
-  image.setAttribute('width', String(sliceWidth))
+  image.setAttribute('width', String(width))
   image.setAttribute('height', String(height))
   image.setAttribute('preserveAspectRatio', 'none')
   image.setAttribute('transform', transform)
   return image
 }
 
-function slice({ top, side, front }: SliceFaces, id: string, index: number, showFront: boolean, lifted = false): SVGGElement {
+function slice(artwork: SliceFaces, id: string, index: number, showFront: boolean, lifted = false): SVGGElement {
   const group = document.createElementNS(svgNamespace, 'g')
   const x = index * sliceWidth
   const y = rowY + index * sliceRise - (lifted ? liftHeight : 0)
@@ -46,12 +44,22 @@ function slice({ top, side, front }: SliceFaces, id: string, index: number, show
     faces.classList.add('cake-slice-hovering')
     faces.style.setProperty('--cake-lift-distance', `${liftHeight}px`)
   }
-  faces.append(
-    face(top, sliceWidth, `matrix(1 ${rowSlope} ${depthX / sliceWidth} ${depthY / sliceWidth} 0 0)`),
-    face(side, cakeHeight, `matrix(1 ${rowSlope} 0 1 0 0)`),
-  )
-  if (showFront) {
-    faces.append(face(front, cakeHeight, `matrix(${depthX / sliceWidth} ${depthY / sliceWidth} 0 1 ${sliceWidth} ${sliceRise})`))
+  if ('shell' in artwork) {
+    // Both images are drawn in row-aligned coordinates so the shell extends along the row.
+    const top = depthY - depthX * rowSlope
+    const height = cakeHeight - top
+    faces.append(face(artwork.shell, sliceWidth + depthX, height, `matrix(1 ${rowSlope} 0 1 0 ${top})`))
+    if (showFront) {
+      faces.append(face(artwork.front, depthX, height, `matrix(1 ${rowSlope} 0 1 ${sliceWidth} ${top + sliceRise})`))
+    }
+  } else {
+    faces.append(
+      face(artwork.top, sliceWidth, sliceWidth, `matrix(1 ${rowSlope} ${depthX / sliceWidth} ${depthY / sliceWidth} 0 0)`),
+      face(artwork.side, sliceWidth, cakeHeight, `matrix(1 ${rowSlope} 0 1 0 0)`),
+    )
+    if (showFront) {
+      faces.append(face(artwork.front, sliceWidth, cakeHeight, `matrix(${depthX / sliceWidth} ${depthY / sliceWidth} 0 1 ${sliceWidth} ${sliceRise})`))
+    }
   }
   group.append(faces)
   return group

@@ -2,8 +2,9 @@ import type { RandomizerModel } from './model'
 import { donauwelle } from './cakes/donauwelle'
 import { baumkuchen } from './cakes/baumkuchen'
 import { tiramisu } from './cakes/tiramisu'
+import { christstollen } from './cakes/christstollen'
 
-const cakes = [donauwelle, baumkuchen, tiramisu]
+const cakes = [donauwelle, baumkuchen, tiramisu, christstollen]
 const cakeStorageKey = 'snack-randomizer:cake'
 
 function loadCakeId(): string {

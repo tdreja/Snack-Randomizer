@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 119.25">
+  <defs>
+    <linearGradient id="sugar" x2="0%" y2="100%">
+      <stop stop-color="#fffcf4" />
+      <stop offset=".28" stop-color="#f6f0e6" />
+      <stop offset=".55" stop-color="#d8cbbd" />
+      <stop offset=".68" stop-color="#ede2d5" />
+      <stop offset=".84" stop-color="#f7eee2" />
+      <stop offset="1" stop-color="#af8b71" />
+    </linearGradient>
+    <pattern id="dusting" width="32" height="42" patternUnits="userSpaceOnUse">
+      <g fill="#fffdf8" opacity=".8">
+        <circle cx="3" cy="8" r=".8" /><circle cx="18" cy="5" r=".6" />
+        <circle cx="26" cy="13" r="1" /><circle cx="12" cy="21" r=".8" />
+        <circle cx="7" cy="34" r="1" /><circle cx="24" cy="30" r=".7" />
+        <circle cx="18" cy="39" r=".65" />
+      </g>
+      <path d="M9 10h1m11 10h1M2 25h1m28 11h1m-19 3h1" stroke="#a48770" stroke-linecap="round" opacity=".24" />
+    </pattern>
+    <!-- Extend the peak and the toe of the cut profile by one slice (64 units). -->
+    <path id="loaf" d="M32 38h64
+      c10 0 11 25.5 15 25.5 3 0 4-2.5 7-2.5 7 0 7 13 1 18.604
+      l-48 34.6H7C1 114.204 0 111 0 104
+      C0 86 4 69 10 69c4 0 5 1.5 8 1.5 5 0 4-32.5 14-32.5Z" />
+  </defs>
+  <use href="#loaf" fill="url(#sugar)" />
+  <use href="#loaf" fill="url(#dusting)" />
+</svg>

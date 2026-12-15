@@ -1,0 +1,15 @@
+body[data-cake="christstollen"] {
+  --page-background: linear-gradient(to bottom, #153e2e, #397457 50%, #a6bf9a);
+  --page-corner-art: url('./background.svg');
+  --page-corner-size: clamp(4rem, 14vw, 11rem);
+  --page-title: #fff8eb;
+  --text: #263b2d;
+  --muted-text: #526457;
+  --surface: #fff8eb;
+  --list-background: #244e3b;
+  --list-text: #fff8eb;
+  --list-muted-text: #deebd8;
+  --panel-border: #b4c5a9;
+  --control-border: #738776;
+  --accent: #8d2834;
+}

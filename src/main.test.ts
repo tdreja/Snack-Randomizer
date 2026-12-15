@@ -134,6 +134,24 @@ describe('Snack Randomizer', () => {
     expect(listedNames('#picked')).toEqual(['Bob'])
   })
 
+  it('renders only the shell and exposed cut faces for Christstollen', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.99)
+    addNames('Alice, Bob')
+
+    const chooser = element<HTMLSelectElement>('#cake-select')
+    chooser.value = 'christstollen'
+    chooser.dispatchEvent(new Event('change'))
+
+    expect(chooser.selectedOptions[0].textContent).toBe('Christstollen')
+    expect(document.body.dataset.cake).toBe('christstollen')
+    expect(sliceFaceCounts()).toEqual([1, 2])
+
+    element<HTMLButtonElement>('#draw').click()
+
+    expect(sliceFaceCounts()).toEqual([2, 2])
+    expect(document.querySelectorAll('#cake .cake-slice-hovering image')).toHaveLength(2)
+  })
+
   it('restores the saved cake on reload and falls back when it is unknown', async () => {
     const chooser = element<HTMLSelectElement>('#cake-select')
     chooser.value = 'baumkuchen'
