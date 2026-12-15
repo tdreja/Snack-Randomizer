@@ -15,6 +15,10 @@ function listedNames(selector: string): string[] {
   return Array.from(document.querySelectorAll<HTMLLIElement>(`${selector} li`), (item) => item.innerText)
 }
 
+function sliceFaceCounts(): number[] {
+  return Array.from(document.querySelectorAll('#cake [data-entry-id]'), (slice) => slice.querySelectorAll('image').length)
+}
+
 beforeEach(async () => {
   const parsedPage = new DOMParser().parseFromString(page, 'text/html')
   document.body.replaceChildren(parsedPage.querySelector('main')!)
@@ -41,7 +45,7 @@ describe('Cake Randomizer', () => {
     expect(document.activeElement).toBe(element('#new-names'))
   })
 
-  it('adds comma-separated names, draws until exhausted, and starts a fresh round on reset', () => {
+  it('leaves crumbs as slices are served and restores the cake on reset', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.99)
     const draw = element<HTMLButtonElement>('#draw')
     const reset = element<HTMLButtonElement>('#reset')
@@ -53,17 +57,44 @@ describe('Cake Randomizer', () => {
     expect(element('#to-pick-empty').hidden).toBe(true)
     expect(element('#status').innerText).toBe('Added 2 names. 2 names left to pick.')
     expect(input.value).toBe('')
+    expect(element<HTMLSelectElement>('#cake-select').selectedOptions[0].textContent).toBe('Donauwelle')
+    expect(sliceFaceCounts()).toEqual([2, 3])
+    const [aliceSlice, bobSlice] = Array.from(document.querySelectorAll('#cake [data-entry-id]'), (slice) =>
+      slice.getAttribute('data-entry-id'))
+    const cake = document.querySelector('#cake')!
+    const plateViewBox = cake.getAttribute('viewBox')
+    expect(cake.querySelector('.cake-plate')).not.toBeNull()
+    expect(cake.querySelectorAll('.cake-crumbs')).toHaveLength(0)
 
     draw.click()
     expect(listedNames('#to-pick')).toEqual(['Alice'])
     expect(listedNames('#picked')).toEqual(['Bob'])
     expect(element('#picked-empty').hidden).toBe(true)
-    expect(element('#status').innerText).toBe('Picked Bob. 1 name left to pick.')
+    expect(element('#status').innerText).toBe('Bob')
+    expect(element('#status').hasAttribute('data-picked')).toBe(true)
+    expect(sliceFaceCounts()).toEqual([3, 3])
+    expect(document.querySelector('.cake-slice-hovering')?.parentElement?.getAttribute('data-entry-id')).toBe(bobSlice)
+    expect(cake.querySelectorAll('.cake-crumbs')).toHaveLength(0)
 
     draw.click()
     expect(listedNames('#picked')).toEqual(['Bob', 'Alice'])
-    expect(draw.disabled).toBe(true)
+    expect(draw.disabled).toBe(false)
+    expect(draw.textContent).toBe('Clear last pick')
     expect(element('#to-pick-empty').hidden).toBe(false)
+    expect(element('#status').innerText).toBe('Alice')
+    expect(sliceFaceCounts()).toEqual([3])
+    expect(document.querySelector('.cake-slice-hovering')?.parentElement?.getAttribute('data-entry-id')).toBe(aliceSlice)
+    expect(cake.querySelectorAll('.cake-crumbs')).toHaveLength(1)
+
+    draw.click()
+    expect(draw.disabled).toBe(true)
+    expect(element('#status').innerText).toBe('No names left to pick. Add names or reset the picker.')
+    expect(element('#status').hasAttribute('data-picked')).toBe(false)
+    expect(sliceFaceCounts()).toEqual([])
+    expect(cake.querySelector('.cake-plate')).not.toBeNull()
+    expect(cake.querySelectorAll('.cake-crumbs')).toHaveLength(2)
+    expect(cake.getAttribute('viewBox')).toBe(plateViewBox)
+    expect(listedNames('#picked')).toEqual(['Bob', 'Alice'])
     expect(document.activeElement).toBe(reset)
 
     reset.click()
@@ -71,7 +102,42 @@ describe('Cake Randomizer', () => {
     expect(listedNames('#picked')).toEqual([])
     expect(reset.disabled).toBe(true)
     expect(element('#picked-empty').hidden).toBe(false)
+    expect(sliceFaceCounts()).toEqual([2, 3])
+    expect(cake.querySelectorAll('.cake-crumbs')).toHaveLength(0)
     expect(document.activeElement).toBe(draw)
+  })
+
+  it('serves slices from right to left regardless of the randomly picked name', () => {
+    vi.spyOn(Math, 'random').mockReturnValueOnce(0.5).mockReturnValue(0.99)
+    addNames('Alice, Bob, Charlie')
+    const draw = element<HTMLButtonElement>('#draw')
+    const cake = document.querySelector('#cake')!
+    const [alice, bob, charlie] = cake.querySelectorAll('[data-entry-id]')
+    const position = (slice: Element) => slice.getAttribute('transform')!
+    const column = (slice: Element) => position(slice).split(' ')[0]
+    const sliceFor = (original: Element) => cake.querySelector(`[data-entry-id="${original.getAttribute('data-entry-id')}"]`)
+
+    draw.click()
+
+    const lifted = cake.querySelector('.cake-slice-hovering')!.parentElement!
+    expect(listedNames('#picked')).toEqual(['Bob'])
+    expect(lifted).toBe(sliceFor(bob))
+    expect(position(lifted)).not.toBe(position(charlie))
+    expect(column(lifted)).toBe(column(charlie))
+    expect(position(sliceFor(alice)!)).toBe(position(alice))
+    expect(position(sliceFor(charlie)!)).toBe(position(bob))
+
+    draw.click()
+
+    expect(sliceFor(bob)).toBeNull()
+    expect(listedNames('#picked')).toEqual(['Bob', 'Charlie'])
+    expect(cake.querySelectorAll('.cake-crumbs')).toHaveLength(1)
+    expect(column(cake.querySelector('.cake-slice-hovering')!.parentElement!)).toBe(column(bob))
+
+    draw.click()
+
+    expect(listedNames('#picked')).toEqual(['Bob', 'Charlie', 'Alice'])
+    expect(column(cake.querySelector('.cake-slice-hovering')!.parentElement!)).toBe(column(alice))
   })
 
   it('updates eligibility when a name is edited and removes it when requested', () => {

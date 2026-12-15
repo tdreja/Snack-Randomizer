@@ -11,11 +11,16 @@
 
       <section aria-labelledby="randomizer-heading">
         <h2 id="randomizer-heading">Randomizer</h2>
+        <div class="cake-picker">
+          <label for="cake-select">Cake</label>
+          <select id="cake-select"></select>
+        </div>
         <div class="actions">
           <button type="button" id="draw" disabled>Draw a name</button>
           <button type="button" id="reset" class="secondary" disabled>Reset picker</button>
         </div>
         <p id="status" role="status">Add at least one name to start.</p>
+        <svg id="cake" aria-hidden="true" focusable="false"></svg>
         <div class="round-lists">
           <div>
             <h3>To pick</h3>
