@@ -9,6 +9,7 @@ export interface I18N {
   strawberryRoll: string
   lemonCake: string
   cheesecake: string
+  moleCake: string
   drawButton: string
   clearLastPickButton: string
   resetButton: string
@@ -50,6 +51,7 @@ export const English: I18N = {
   strawberryRoll: 'Strawberry roll',
   lemonCake: 'Lemon cake',
   cheesecake: 'Cheesecake',
+  moleCake: 'Mole cake',
   drawButton: 'Randomize',
   clearLastPickButton: 'Complete',
   resetButton: 'Reset round',
@@ -91,6 +93,7 @@ export const German: I18N = {
   strawberryRoll: 'Erdbeerrolle',
   lemonCake: 'Zitronenkuchen',
   cheesecake: 'Käsekuchen',
+  moleCake: 'Maulwurfkuchen',
   drawButton: 'Nächster',
   clearLastPickButton: 'Fertig',
   resetButton: 'Zurücksetzen',

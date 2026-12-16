@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 119.25">
+  <defs>
+    <path id="cut" d="M0 113V83C0 54 12 32 22 19C28 11 34 6 40 6C53 6 60 23 60 44V72Q60 76 56 79L6 115Q0 119.25 0 113Z" />
+    <path id="cap" d="M0 0H60V51L57 47L56 40L53 37L54 32L50 27L48 22L44 23L41 19L37 20L34 22L30 22L27 28L24 29L23 35L18 38L17 44L13 48L12 55L8 59L8 66L5 68L4 79L0 87Z" />
+    <clipPath id="face"><use href="#cut" /></clipPath>
+    <linearGradient id="cream" x1="0%" x2="90%" y2="100%">
+      <stop stop-color="#fff9e7" />
+      <stop offset=".58" stop-color="#f5e7cb" />
+      <stop offset="1" stop-color="#dcc39f" />
+    </linearGradient>
+    <linearGradient id="sponge" x2="60%" y2="100%">
+      <stop stop-color="#875035" />
+      <stop offset="1" stop-color="#3e2018" />
+    </linearGradient>
+    <radialGradient id="banana">
+      <stop stop-color="#fff5b0" />
+      <stop offset=".72" stop-color="#ffe991" />
+      <stop offset="1" stop-color="#efc762" />
+    </radialGradient>
+    <pattern id="crumbs" width="17" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 3L3 1L6 3L5 6L1 6ZM8 8L12 5L15 7L14 11L10 12ZM2 11L4 10L6 12L4 14L1 13Z" fill="#492319" />
+      <path d="M2 3L4 2L5 4L3 5ZM10 7L12 6L14 8L11 9ZM8 1L10 0L12 2L10 3Z" fill="#a86b47" />
+      <path d="M0 8L2 7L3 8L1 10ZM14 2L16 3L15 5L13 4ZM6 11L8 10L9 13L7 13Z" fill="#bd825b" opacity=".65" />
+    </pattern>
+    <g id="banana-slice">
+      <path d="M-6 1C-7-4-4-8 0-9C4-10 7-6 7-2C7 2 4 7 0 8C-4 9-6 5-6 1Z" fill="url(#banana)" stroke="#c59448" stroke-width=".65" />
+      <path d="M0-3L1 0L4 1L1 2L-1 5L-1 2L-4 1L-1 0Z" fill="#e3b65a" opacity=".65" />
+      <path d="M0-1l.3.7m1.4 1.2l.6.1m-3.6 0l-.6.3" stroke="#8d6535" stroke-width=".65" stroke-linecap="round" />
+    </g>
+  </defs>
+  <g clip-path="url(#face)">
+    <use href="#cut" fill="url(#cream)" />
+    <path d="M8 74l1-2m2 8l2-1m7-12l1 1m-3-15l1-1m9-9l1 1m5 15l1 1m7-24l2 1m4 16l1-2m7 5l1 1m-17-8l1-1m-7-17l2 1m-8 46l1 1m17-12l1 1" fill="none" stroke="#937051" stroke-width="1.4" stroke-linecap="round" opacity=".7" />
+    <use href="#banana-slice" transform="translate(12 87) rotate(-21)" />
+    <use href="#banana-slice" transform="translate(30 75) rotate(12) scale(1.12)" />
+    <use href="#banana-slice" transform="translate(48 62) rotate(21)" />
+    <path d="M0 100L7 96L13 93L19 87L25 85L31 79L38 75L45 68L52 65L60 58V120H0Z" fill="url(#sponge)" />
+    <path d="M4 104l1-1m2 7l2-1m3-9l2-1m2 5l1-1m3-9l2-1m2 5l2-1m3-9l2-1m2 5l2-1m2-9l2-1m3 5l2-2m1-9l2-1m4 5l2-2m2-9l2-1" fill="none" stroke="#c38658" stroke-width="1.3" stroke-linecap="round" opacity=".65" />
+    <use href="#cap" fill="#75422b" />
+    <use href="#cap" fill="url(#crumbs)" />
+  </g>
+</svg>

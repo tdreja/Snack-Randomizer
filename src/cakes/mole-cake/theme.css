@@ -1,0 +1,15 @@
+body[data-cake="mole-cake"] {
+  --page-background: linear-gradient(155deg, #fff6bc, #ffe47c 52%, #f4c24f);
+  --page-corner-art: url('./background.svg');
+  --page-corner-size: clamp(4rem, 14vw, 11rem);
+  --page-title: #432810;
+  --text: #432810;
+  --muted-text: #664619;
+  --surface: #fff9e0;
+  --list-background: #ffefb6;
+  --panel-border: #c9a647;
+  --control-border: #92631f;
+  --accent: #754509;
+  --warning: #ffdc8f;
+  --warning-outline: #98601d;
+}
