@@ -206,6 +206,21 @@ section {
   }
 }
 
+@media (width > 1400px) {
+  main {
+    display: grid;
+    grid-template-columns: minmax(800px, 2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+    max-width: 96rem;
+  }
+
+  .page-header {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+}
+
 .cake-slice-shadow {
   fill: #263d3d;
   filter: blur(4px);
@@ -317,6 +332,12 @@ button {
   border-color: var(--button-color);
   font-weight: 600;
   cursor: pointer;
+}
+
+:is(.name-editor, #add-names) :is(input, button) {
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  padding-block: 0.25rem;
 }
 
 .mute-name {

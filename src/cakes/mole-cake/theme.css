@@ -10,6 +10,6 @@ body[data-cake="mole-cake"] {
   --panel-border: #c9a647;
   --control-border: #92631f;
   --accent: #754509;
-  --warning: #ffdc8f;
-  --warning-outline: #98601d;
+    --warning: #aada84;
+    --warning-outline: #40771c;
 }
