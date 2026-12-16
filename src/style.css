@@ -159,12 +159,27 @@ section {
   gap: 0.5rem;
 }
 
+.cake-stage {
+  position: relative;
+}
+
 #cake {
+  /* Keep the main cake and its lifted slice in front of the preview. */
+  position: relative;
   block-size: clamp(12rem, 52vw, 23rem);
   margin-bottom: 0.75rem;
 }
 
-#cake > svg {
+#cake-preview {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  block-size: 35%;
+  inline-size: clamp(7rem, 24vw, 10rem);
+}
+
+#cake > svg,
+#cake-preview > svg {
   display: block;
   inline-size: 100%;
   block-size: 100%;
