@@ -8,7 +8,8 @@
       <stop offset=".42" stop-color="#80482e" />
       <stop offset="1" stop-color="#49241b" />
     </linearGradient>
-    <pattern id="crumbs" width="32" height="25" patternUnits="userSpaceOnUse">
+    <!-- Fit three repeats into each 64-unit slice so the texture lines up across the row. -->
+    <pattern id="crumbs" width="32" height="25" patternUnits="userSpaceOnUse" patternTransform="scale(.666667 .75)">
       <path d="M0 5L4 2L8 4L9 7L5 9L1 8ZM13 1L17 0L20 3L18 6L14 5ZM23 7L27 4L31 6L30 10L25 11ZM7 14L11 10L16 12L17 16L13 18L8 17ZM19 17L23 13L28 15L28 19L24 22L20 20ZM1 21L4 18L7 20L6 24L2 25ZM12 22L15 20L18 22L17 25L13 25Z" fill="#402117" opacity=".82" />
       <path d="M2 5L5 3L7 5L4 7ZM14 2L17 1L18 3L16 4ZM24 7L27 5L29 7L26 9ZM9 13L12 11L15 13L12 15ZM21 16L24 14L27 16L23 18ZM3 20L5 19L6 21L4 22ZM13 22L16 21L17 23L14 24Z" fill="#bc8055" opacity=".78" />
       <path d="M10 6L11 4L13 6L12 8ZM17 9L19 7L22 9L20 11ZM3 12L5 11L7 13L5 15L2 14ZM29 13L31 12L32 14L30 15ZM8 21L10 19L11 21L9 23ZM29 22L31 19L32 22L31 24ZM21 24L23 22L25 24L24 25Z" fill="#d89a6c" opacity=".45" />
@@ -17,7 +18,5 @@
   <g clip-path="url(#shell)">
     <use href="#loaf" fill="url(#crust)" />
     <use href="#loaf" fill="url(#crumbs)" />
-    <!-- The streak meets the front filling and repeats at the slice boundary. -->
-    <path d="M0 94L5 95L11 93L16 93L21 95L28 95L34 94L40 95L46 93L51 93L57 95L64 94L70 92L78 84L86 80L94 72L103 68L111 59L118 57L124 53V58L119 61L112 63L105 72L96 76L88 84L80 88L72 96L64 98L57 100L51 97L46 98L40 99L34 98L29 100L21 99L16 97L12 98L6 99L0 98Z" fill="#f4e4c5" />
   </g>
 </svg>

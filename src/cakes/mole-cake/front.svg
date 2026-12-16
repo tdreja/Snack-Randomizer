@@ -17,7 +17,7 @@
       <stop offset=".72" stop-color="#ffe991" />
       <stop offset="1" stop-color="#efc762" />
     </radialGradient>
-    <pattern id="crumbs" width="17" height="14" patternUnits="userSpaceOnUse">
+    <pattern id="crumbs" width="17" height="14" patternUnits="userSpaceOnUse" patternTransform="scale(.73)">
       <path d="M0 3L3 1L6 3L5 6L1 6ZM8 8L12 5L15 7L14 11L10 12ZM2 11L4 10L6 12L4 14L1 13Z" fill="#492319" />
       <path d="M2 3L4 2L5 4L3 5ZM10 7L12 6L14 8L11 9ZM8 1L10 0L12 2L10 3Z" fill="#a86b47" />
       <path d="M0 8L2 7L3 8L1 10ZM14 2L16 3L15 5L13 4ZM6 11L8 10L9 13L7 13Z" fill="#bd825b" opacity=".65" />
